@@ -1,0 +1,73 @@
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Jupyter Notebook / IPython
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+.jupyter/
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# macOS & Editor / IDE Files
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Microsoft Office Temporary Lock Files
+# ==========================================
+~$*.pptx
+~$*.xlsx
+~$*.docx
+
+# ==========================================
+# ML / Deep Learning Artifacts & Logs
+# ==========================================
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.onnx
+runs/
+lightning_logs/
+wandb/
+catboost_info/
+*.log
+
+# ==========================================
+# Large Raw Datasets (GitHub 100 MB Limit)
+# ==========================================
+m5_machine_learning_3/hw_project/household_power_consumption.txt
+**/MNIST/raw/
+**/MNIST/processed/

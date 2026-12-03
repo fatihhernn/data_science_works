@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>DS 581 Data Mining — Konu Özeti ve Çözüm Akışı</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 7.5mm 8.5mm 7.5mm 8.5mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 7.45pt;
+    line-height: 1.27;
+    color: #1e293b;
+    background: #ffffff;
+  }
+  .page {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 4px;
+  }
+  .doc-header h1 {
+    font-size: 11.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 0.1px;
+  }
+  .doc-header .pg {
+    font-size: 7.8pt;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .section {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 7px 9px;
+    background: #ffffff;
+  }
+  .sec-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 8.8pt;
+    font-weight: 700;
+    padding: 3.5px 8px;
+    margin: -7px -9px 6px -9px;
+    border-radius: 4px 4px 0 0;
+  }
+  .sec-title .en { font-size: 7.4pt; font-weight: 500; color: #cbd5e1; }
+  .t-blue  { background: #1e3a8a; }
+  .t-teal  { background: #115e59; }
+  .t-amber { background: #92400e; }
+  .t-slate { background: #334155; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-55-45 {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 8px;
+  }
+
+  .sub-h {
+    font-size: 7.7pt;
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 4px 0 3px 0;
+    padding-bottom: 1.5px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sub-h:first-child { margin-top: 0; }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 2px 0 4px 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 17px;
+    margin-bottom: 3px;
+  }
+  .step-num {
+    position: absolute;
+    left: 0;
+    top: 0.5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 6.8pt;
+    font-weight: 800;
+    text-align: center;
+    line-height: 13px;
+  }
+
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #334155;
+    border-radius: 3px;
+    padding: 4px 7px;
+    margin: 3px 0 4px 0;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 7.1pt;
+    line-height: 1.38;
+  }
+
+  .ce-list {
+    list-style: none;
+    padding: 0;
+    margin: 2px 0;
+  }
+  .ce-list li {
+    margin-bottom: 3px;
+    padding: 2.5px 6px;
+    background: #f8fafc;
+    border-radius: 3px;
+    border-left: 2.5px solid #94a3b8;
+  }
+  .cause { font-weight: 700; color: #0f172a; }
+  .arrow { font-weight: 800; color: #0f766e; padding: 0 2px; }
+  .en-note { color: #475569; font-style: italic; font-size: 7.1pt; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0;
+    font-size: 7.1pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 2px 4px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  .ref-tbl { font-size: 6.7pt; }
+  .ref-tbl th, .ref-tbl td { text-align: center; padding: 1.5px 3px; }
+  .b { font-weight: 700; }
+  .foot-note { font-size: 6.9pt; color: #475569; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SAYFA 1 ==================== -->
+<div class="page">
+  <div class="doc-header">
+    <h1>DS 581 DATA MINING — TEMEL YÖNTEMLER, ÇÖZÜM AKIŞI VE NEDEN–SONUÇ ÖZETİ</h1>
+    <div class="pg">Sayfa 1 / 2</div>
+  </div>
+
+  <!-- BÖLÜM 1: KARAR AĞAÇLARI -->
+  <div class="section">
+    <div class="sec-title t-blue">
+      <span>1. KARAR AĞAÇLARI VE BUDAMA</span>
+      <span class="en">Decision Trees: ID3 · C4.5 / C5.0 · CART (CRT) · Pruning</span>
+    </div>
+
+    <div class="grid-55-45">
+      <div>
+        <div class="sub-h">Adım Adım Çözüm Akışı</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span><b>Veriyi kontrol et:</b> Benzersiz kimlik (ID) sütununu modelleme dışı bırak; nitelik tiplerini (nominal, ordinal, sürekli) belirle.</li>
+          <li><span class="step-num">2</span><b>Kök safsızlığını bul:</b> Toplam sınıf dağılımından kök düğümün <b>Gini</b> veya <b>Entropy</b> değerini hesapla.</li>
+          <li><span class="step-num">3</span><b>Aday bölmeleri değerlendir:</b> Her nitelik için çocuk düğümlerin ağırlıklı safsızlığını (<i>M</i>) ve kazancı (<i>Gain = P − M</i>) hesapla. En düşük <i>M</i> (en yüksek <i>Gain</i> / <i>Gain Ratio</i>) veren niteliği düğüme seç.</li>
+          <li><span class="step-num">4</span><b>Alt dallarda tekrarla:</b> Tüm kayıtlar tek sınıfa ait olunca (saf yaprak, safsızlık = 0) veya durma koşulu sağlanınca dur.</li>
+          <li><span class="step-num">5</span><b>Gerekirse buda:</b> Kötümser hata hesabında alt ağacın genelleme hatası tek yapraktan büyük veya eşitse (<i>e<sub>alt</sub> ≥ e<sub>yaprak</sub></i>) buda.</li>
+        </ul>
+
+        <div class="sub-h">Temel Formüller &amp; Algoritma Farkları</div>
+        <div class="formula-box">
+          <b>Gini(t)</b> = 1 − Σ pᵢ² &nbsp;|&nbsp; <b>2 sınıf kısayol:</b> Gini(a,b) = <b>2ab / n²</b><br>
+          <b>Entropy(t)</b> = − Σ pᵢ log₂ pᵢ &nbsp;|&nbsp; <b>Error(t)</b> = 1 − max pᵢ<br>
+          <b>Ağırlıklı Safsızlık:</b> M = Σ (nⱼ/n)·Imp(j) &nbsp;|&nbsp; <b>Gain</b> = P − M<br>
+          <b>Gain Ratio:</b> GR = IG / SplitInfo, &nbsp; SplitInfo = − Σ (nⱼ/n) log₂(nⱼ/n)<br>
+          <b>Kötümser Hata:</b> e_gen(T) = (Σ hata + Ω·k) / N &nbsp; (k: yaprak, Ω: ceza)
+        </div>
+        <table>
+          <thead><tr><th>Yöntem</th><th>Ölçü</th><th>Bölme Tipi</th><th>Önemli Kural</th></tr></thead>
+          <tbody>
+            <tr><td class="b">ID3</td><td>Info Gain</td><td>Çok yollu</td><td>Yalnızca kategorik nitelikler</td></tr>
+            <tr><td class="b">C4.5 / C5.0</td><td>Gain Ratio</td><td>Çok yollu</td><td>SplitInfo cezası; sürekli ve eksik değer desteği</td></tr>
+            <tr><td class="b">CART / CRT</td><td>Gini Index</td><td><b>Hep İkili</b></td><td>k nominal → 2^(k−1)−1 bölme; ordinal sırayı korur</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="sub-h">Neden → Sonuç İlişkileri (Yorum Çerçevesi)</div>
+        <ul class="ce-list">
+          <li><span class="cause">Kimlik (ID) niteliği dahil edilirse</span><span class="arrow">→</span> Her kayıt ayrı saf yaprağa düşer (safsızlık = 0), ancak model veriyi ezberler (<b>overfitting</b>) ve yeni kayıtlara genellenemez. <span class="en-note">(Unique IDs memorize training data and fail to generalize.)</span></li>
+          <li><span class="cause">Bilgi kazancı çok dallı niteliği kayırdığı için</span><span class="arrow">→</span> C4.5/C5.0, IG'yi <b>SplitInfo</b>'ya bölerek çok parçalı bölmeyi cezalandırır (<b>Gain Ratio</b>). <span class="en-note">(Gain Ratio normalizes IG by SplitInfo to penalize multi-way splits.)</span></li>
+          <li><span class="cause">Ordinal nitelikte sıra korunmak zorunda olduğundan</span><span class="arrow">→</span> CART ikili bölmesinde uç değerler ortadakini atlayarak birleştirilemez (örn. {Düşük, Yüksek} | {Orta} geçersizdir).</li>
+          <li><span class="cause">Sınıflandırma hatası küçük olasılık iyileşmelerine duyarsız olduğu için</span><span class="arrow">→</span> Ağaç büyütmede saflık değişimini yakalayan <b>Gini</b> veya <b>Entropy</b> kullanılır.</li>
+          <li><span class="cause">Aşırı karmaşık ağaç / çoklu karşılaştırma olduğunda</span><span class="arrow">→</span> Eğitim hatası düşerken test hatası yükselir (overfitting); çözüm <b>ön/son budama</b> ve <b>Occam'ın usturası</b>dır.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 2: MODEL DEĞERLENDİRME & ROC / AUC -->
+  <div class="section">
+    <div class="sec-title t-teal">
+      <span>2. MODEL DEĞERLENDİRME: KARIŞIKLIK MATRİSİ, ROC EĞRİSİ VE AUC</span>
+      <span class="en">Confusion Matrix · Precision / Recall / F1 · ROC &amp; AUC</span>
+    </div>
+
+    <div class="grid-55-45">
+      <div>
+        <div class="sub-h">Karar Ağacından ROC &amp; AUC Çözüm Akışı</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span><b>Yaprakları belirle:</b> Yalnızca altından dal çıkmayan uç düğümleri al; pozitif (<i>P</i>) ve negatif (<i>N</i>) toplamlarının kökle eşleştiğini doğrula.</li>
+          <li><span class="step-num">2</span><b>Skorla ve sırala:</b> Her yaprak için <b>sᵢ = pᵢ / (pᵢ + nᵢ)</b> olasılığını yaz, <b>büyükten küçüğe</b> sırala. Eşit skorlu yaprakları tek adımda birleştir.</li>
+          <li><span class="step-num">3</span><b>Kümülatif tablo kur:</b> <b>(0, 0)</b>'dan başla; her yaprağın pozitifini TP'ye, negatifini FP'ye ekle. Her adımda <b>FPR = KümFP / N</b> (x) ve <b>TPR = KümTP / P</b> (y) yaz; <b>(1, 1)</b>'de bitir.</li>
+          <li><span class="step-num">4</span><b>Eğriyi çiz &amp; AUC hesapla:</b> (0,0)–(1,1) köşegenini kesikli çiz, noktaları düz çizgilerle birleştir. Her segmentin <b>yamuk alanını</b> toplayarak AUC'yi bul (kontrol: Σ ΔFPR = 1).</li>
+          <li><span class="step-num">5</span><b>Karışıklık matrisi:</b> İstenen eşik (örn. <i>t ≥ 0.50</i>) satırındaki TP, FP, FN, TN değerlerinden Precision, Recall ve F₁ hesapla.</li>
+        </ul>
+
+        <div class="formula-box">
+          <b>Accuracy</b> = (TP+TN)/Tot &nbsp;&nbsp;|&nbsp; <b>Precision</b> = TP/(TP+FP)<br>
+          <b>Recall (TPR)</b> = TP/P &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp; <b>FPR</b> = FP/N = 1 − Specificity<br>
+          <b>F₁</b> = 2·P·R/(P+R) = <b>2TP/(2TP+FP+FN)</b> &nbsp;|&nbsp; FP=Tip I(α), FN=Tip II(β)<br>
+          <b>AUC (Yamuk):</b> Σ (FPRᵢ − FPRᵢ₋₁) · (TPRᵢ₋₁ + TPRᵢ) / 2
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-h">Neden → Sonuç İlişkileri (Yorum Çerçevesi)</div>
+        <ul class="ce-list">
+          <li><span class="cause">Sınıflar dengesizse (nadir pozitif sınıf)</span><span class="arrow">→</span> Her şeye "negatif" diyen model yüksek Accuracy alır ama 0 pozitif yakalar. Bu nedenle <b>Recall, Precision, F₁ ve ROC/AUC</b> kullanılır.</li>
+          <li><span class="cause">Aynı yapraktaki tüm kayıtlar aynı skoru paylaştığı için</span><span class="arrow">→</span> Karışık yaprak ROC uzayında <b>eğik doğru</b> çizer; bu yüzden alan <b>yamuk kuralıyla</b> hesaplanır. <span class="en-note">(Tied leaf scores form diagonal segments → trapezoidal AUC.)</span></li>
+          <li><span class="cause">TPR ve FPR yalnızca kendi gerçek sınıfına bölündüğü için</span><span class="arrow">→</span> <b>ROC ve AUC sınıf oranından (skew) bağımsızdır</b>; oysa Precision ve F₁ negatif sınıf büyüdükçe düşer.</li>
+          <li><span class="cause">Pozitifi kaçırmak (FN) yanlış alarmdan (FP) pahalıysa</span><span class="arrow">→</span> Karar eşiği <b>düşürülür</b>; böylece FN azalır ve Recall yükselir (FPR artışı göze alınır).</li>
+          <li><span class="cause">AUC değeri yorumlanırken</span><span class="arrow">→</span> <b>1.0</b> ideal, <b>0.5</b> rastgele tahmin, <b>&lt; 0.5</b> ters sınıflandırmadır. Olasılıksal anlamı: rastgele bir pozitifin negatiften yüksek skorlanma olasılığıdır. Kesişen ROC eğrilerinde tek bir model her eşikte üstün değildir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIZLI SAYISAL REFERANS TABLOLARI (YAN YANA) -->
+  <div class="section" style="padding: 5.5px 9px;">
+    <div class="sec-title t-slate" style="margin: -5.5px -9px 5px -9px; font-size: 8.1pt;">
+      <span>HIZLI SAYISAL REFERANS TABLOLARI (ELLE HESAP İÇİN)</span>
+      <span class="en">Precomputed 2-Class Gini / Entropy &amp; −p·log₂p</span>
+    </div>
+    <div class="grid-55-45">
+      <div>
+        <div class="sub-h" style="margin-bottom:2px;">2-Sınıf Düğüm (a, b) → Gini ve Entropi (Simetriktir)</div>
+        <table class="ref-tbl"><thead><tr><th>(a,b)</th><th>Gini</th><th>Ent</th><th>(a,b)</th><th>Gini</th><th>Ent</th><th>(a,b)</th><th>Gini</th><th>Ent</th></tr></thead><tbody><tr><td class="b">(1,1)</td><td>0.500</td><td>1.000</td><td class="b">(1,6)</td><td>0.245</td><td>0.592</td><td class="b">(1,9)</td><td>0.180</td><td>0.469</td></tr><tr><td class="b">(1,2)</td><td>0.444</td><td>0.918</td><td class="b">(2,5)</td><td>0.408</td><td>0.863</td><td class="b">(3,7)</td><td>0.420</td><td>0.881</td></tr><tr><td class="b">(1,3)</td><td>0.375</td><td>0.811</td><td class="b">(3,4)</td><td>0.490</td><td>0.985</td><td class="b">(4,6)</td><td>0.480</td><td>0.971</td></tr><tr><td class="b">(1,4)</td><td>0.320</td><td>0.722</td><td class="b">(1,7)</td><td>0.219</td><td>0.544</td><td class="b">(5,7)</td><td>0.486</td><td>0.980</td></tr><tr><td class="b">(2,3)</td><td>0.480</td><td>0.971</td><td class="b">(3,5)</td><td>0.469</td><td>0.954</td><td class="b">(5,9)</td><td>0.459</td><td>0.940</td></tr><tr><td class="b">(1,5)</td><td>0.278</td><td>0.650</td><td class="b">(2,7)</td><td>0.346</td><td>0.764</td><td class="b">(4,10)</td><td>0.408</td><td>0.863</td></tr><tr><td class="b">(2,4)</td><td>0.444</td><td>0.918</td><td class="b">(4,5)</td><td>0.494</td><td>0.991</td><td class="b">(3,11)</td><td>0.337</td><td>0.750</td></tr></tbody></table>
+      </div>
+      <div>
+        <div class="sub-h" style="margin-bottom:2px;">−p·log₂(p) Değerleri (Entropi &amp; SplitInfo)</div>
+        <table class="ref-tbl"><thead><tr><th>p</th><th>−p·log₂p</th><th>p</th><th>−p·log₂p</th><th>p</th><th>−p·log₂p</th></tr></thead><tbody><tr><td class="b">1/2</td><td>0.500</td><td class="b">3/5</td><td>0.442</td><td class="b">4/7</td><td>0.461</td></tr><tr><td class="b">1/3</td><td>0.528</td><td class="b">4/5</td><td>0.258</td><td class="b">1/8</td><td>0.375</td></tr><tr><td class="b">2/3</td><td>0.390</td><td class="b">1/6</td><td>0.431</td><td class="b">3/8</td><td>0.531</td></tr><tr><td class="b">1/4</td><td>0.500</td><td class="b">5/6</td><td>0.219</td><td class="b">5/8</td><td>0.424</td></tr><tr><td class="b">3/4</td><td>0.311</td><td class="b">1/7</td><td>0.401</td><td class="b">1/10</td><td>0.332</td></tr><tr><td class="b">1/5</td><td>0.464</td><td class="b">2/7</td><td>0.516</td><td class="b">3/10</td><td>0.521</td></tr><tr><td class="b">2/5</td><td>0.529</td><td class="b">3/7</td><td>0.524</td><td class="b">7/10</td><td>0.360</td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="foot-note"><b>Eşit k dal için SplitInfo = log₂(k):</b> k=2 → <b>1.000</b> · k=3 → <b>1.585</b> · k=4 → <b>2.000</b> · k=5 → <b>2.322</b> · k=6 → <b>2.585</b> · k=8 → <b>3.000</b> · k=10 → <b>3.322</b> · k=12 → <b>3.585</b> · k=14 → <b>3.807</b>.</div>
+  </div>
+</div>
+
+<!-- ==================== SAYFA 2 ==================== -->
+<div class="page">
+  <div class="doc-header">
+    <h1>DS 581 DATA MINING — TEMEL YÖNTEMLER, ÇÖZÜM AKIŞI VE NEDEN–SONUÇ ÖZETİ</h1>
+    <div class="pg">Sayfa 2 / 2</div>
+  </div>
+
+  <!-- BÖLÜM 3: KÜMELEME ANALİZİ -->
+  <div class="section">
+    <div class="sec-title t-amber">
+      <span>3. KÜMELEME ANALİZİ: K-MEANS, NORMALİZASYON, HİYERARŞİK VE GEÇERLİLİK</span>
+      <span class="en">Clustering: K-Means · Normalization · Hierarchical · Validity</span>
+    </div>
+
+    <div class="grid-55-45">
+      <div>
+        <div class="sub-h">K-Means Adım Adım Çözüm Akışı</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span><b>Ölçek kontrolü yap:</b> Değişken aralıkları çok farklıysa (örn. binlik vs onluk), önce tüm sütunları <b>Min-Max [0, 1]</b> formülüyle normalize et.</li>
+          <li><span class="step-num">2</span><b>Atama (Assign):</b> Her noktayı en yakın merkeze ata. Hız ve sıfır hata için karekök almadan <b>kareli uzaklık d² = Σ(xₖ − mₖ)²</b> karşılaştır.</li>
+          <li><span class="step-num">3</span><b>Güncelle (Update):</b> Her kümedeki noktaların sütun bazında <b>aritmetik ortalamasını</b> alarak yeni merkezleri hesapla.</li>
+          <li><span class="step-num">4</span><b>Durma &amp; SSE:</b> Yeni turda hiçbir nokta küme değiştirmiyorsa algoritma <b>yakınsar</b>. Son turdaki en küçük <b>d²</b> değerlerinin toplamı <b>SSE</b>'dir.</li>
+        </ul>
+
+        <div class="formula-box">
+          <b>Min-Max [0,1]:</b> x' = (x − min) / (max − min) &nbsp;|&nbsp; <b>Z-score:</b> (x − x̄)/s<br>
+          <b>SSE</b> = Σᵢ Σ_{x∈Cᵢ} ‖x − mᵢ‖² &nbsp;|&nbsp; <b>SSB</b> = Σᵢ |Cᵢ|·‖m − mᵢ‖² &nbsp;|&nbsp; <b>SSE+SSB = TSS</b><br>
+          <b>Silüet (i):</b> s = (b − a) / max(a, b) ∈ [−1, 1] &nbsp; (1'e yakın iyi; &lt;0 yanlış küme)
+        </div>
+
+        <table>
+          <thead><tr><th>Hiyerarşik Bağlantı</th><th>Küme Uzaklığı</th><th>Güçlü / Zayıf Yön</th></tr></thead>
+          <tbody>
+            <tr><td class="b">MIN (Single)</td><td>En yakın çift</td><td>Düzensiz şekil yakalar / gürültü ve <b>zincirleme</b></td></tr>
+            <tr><td class="b">MAX (Complete)</td><td>En uzak çift</td><td>Gürültüye dayanıklı / büyük kümeyi böler</td></tr>
+            <tr><td class="b">Group Avg / Ward</td><td>Ort. / SSE artışı</td><td>Dengeli uzlaşı / küresel kümelere eğilimli</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="sub-h">Neden → Sonuç İlişkileri (Yorum Çerçevesi)</div>
+        <ul class="ce-list">
+          <li><span class="cause">Öklid uzaklığı farkların karesini aldığı için</span><span class="arrow">→</span> Geniş aralıklı değişken uzaklığa tamamen hâkim olur, küçük ölçekli değişkenler etkisiz kalır. <b>[0, 1] normalizasyon</b> tüm değişkenlere eşit ağırlık vererek daha dengeli kümeler üretir. <span class="en-note">(Large-scale features dominate squared Euclidean distance; normalization ensures equal weight.)</span></li>
+          <li><span class="cause">K-Means her turda SSE'yi azalttığı için</span><span class="arrow">→</span> Her zaman yakınsar, ancak yalnızca <b>yerel minimum</b> garanti eder; sonuç başlangıç merkezlerine duyarlıdır. Çözüm: <b>çoklu çalıştırma (en düşük SSE)</b>, <b>K-means++</b> veya <b>Bisecting K-means</b>.</li>
+          <li><span class="cause">Merkezler aritmetik ortalama ile hesaplandığı için</span><span class="arrow">→</span> <b>Aykırı değerler (outliers)</b> merkezi çeker; ayrıca K-Means farklı boyut, yoğunluk ve küresel olmayan şekillerde zayıf kalır.</li>
+          <li><span class="cause">Hiyerarşik kümelemede birleştirme geri alınamadığı için</span><span class="arrow">→</span> Global amaç fonksiyonu optimize edilmez; bellek <b>O(N²)</b>, zaman <b>O(N³)</b> maliyetlidir. Doğru K seçimi için <b>dirsek (elbow)</b> ve <b>Silüet</b> kullanılır.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 4: BİRLİKTELİK ANALİZİ -->
+  <div class="section">
+    <div class="sec-title t-slate">
+      <span>4. BİRLİKTELİK ANALİZİ: APRIORI, BUDAMA VE İLGİNÇLİK ÖLÇÜLERİ</span>
+      <span class="en">Association Analysis: Apriori · Pruning · Confidence · Lift · h-Confidence</span>
+    </div>
+
+    <div class="grid-55-45">
+      <div>
+        <div class="sub-h">Apriori &amp; Kural Üretimi Çözüm Akışı</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span><b>Eşiği sayıya çevir:</b> <b>σ<sub>min</sub> = minsup × N</b> hesapla (yalnızca bu aşamada <i>minsup</i> kullanılır).</li>
+          <li><span class="step-num">2</span><b>Tekli &amp; İkili sık kümeler (F₁, F₂):</b> Her öğeyi say, σ<sub>min</sub> altındakileri ele. Yalnızca F₁'deki öğelerden alfabetik sırada C₂ çiftleri oluştur, say ve F₂'yi bul.</li>
+          <li><span class="step-num">3</span><b>F<sub>k−1</sub> × F<sub>k−1</sub> ile aday üret &amp; ÖNCE BUDA:</b> İlk <i>k−2</i> öğesi ortak çiftleri birleştir. Oluşan adayın herhangi bir <b>(k−1)-alt kümesi F<sub>k−1</sub>'de yoksa veritabanını taramadan BUDA</b>. Kalanları say; boşalınca dur.</li>
+          <li><span class="step-num">4</span><b>Kuralları üret &amp; Kural buda:</b> Sık kümelerden <b>c(X→Y) = σ(X∪Y) / σ(X) ≥ minconf</b> olanları seç. Çok öğeli kümede önce sağda 1 öğe olanları dene; elenen kuralın sağ tarafını kapsayan üst kuralları hesaplamadan buda.</li>
+          <li><span class="step-num">5</span><b>Lift ile doğrula:</b> Güçlü kurallar için <b>Lift = c(X→Y) / s(Y)</b> hesapla ve ilişkinin yönünü yorumla.</li>
+        </ul>
+
+        <div class="formula-box">
+          <b>Destek:</b> s(X) = σ(X)/N &nbsp;|&nbsp; <b>Güven:</b> c(X→Y) = σ(X∪Y)/σ(X)<br>
+          <b>Lift(X→Y)</b> = c(X→Y)/s(Y) = s(X∪Y)/[s(X)·s(Y)] &nbsp; (=1 bağ., &gt;1 poz., &lt;1 neg.)<br>
+          <b>Sayılar:</b> 2^d küme · 3^d − 2^(d+1) + 1 olası kural · k-kümeden 2^k − 2 kural<br>
+          <b>h-confidence:</b> hconf(X) = s(X) / max s(xᵢ) ≤ r(X) = min s / max s
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-h">Neden → Sonuç İlişkileri (Yorum Çerçevesi)</div>
+        <ul class="ce-list">
+          <li><span class="cause">Destek anti-monoton (∀X⊆Y ⇒ s(Y) ≤ s(X)) olduğu için</span><span class="arrow">→</span> Bir küme seyrekse tüm üst kümeleri de seyrektir (<b>Apriori ilkesi</b>); böylece adaylar veritabanı taranmadan budanır ve arama uzayı küçülür.</li>
+          <li><span class="cause">Aynı kümeden türeyen kurallarda sağ taraf büyüdükçe payda (σ(X)) büyüdüğü için</span><span class="arrow">→</span> Güven azalır: <b>c(ABC→D) ≥ c(AB→CD) ≥ c(A→BCD)</b>. Düşük güvenli kuralın RHS üst kümeleri budanabilir.</li>
+          <li><span class="cause">Güven, sonuç öğesinin genel desteğini s(Y) dikkate almadığı için</span><span class="arrow">→</span> Çok sık bir öğe (örn. s(Y)=0.80) için c=0.75 yüksek görünse de <b>Lift = 0.75/0.80 &lt; 1</b> olur; kural <b>negatif ve yanıltıcıdır</b>. <span class="en-note">(Confidence ignores s(Y); Lift detects true dependence.)</span></li>
+          <li><span class="cause">Destek dağılımı çarpıksa (çok sık + çok nadir öğe birleşimi)</span><span class="arrow">→</span> <b>Çapraz destek örüntüleri</b> oluşur; anti-monoton olan <b>h-confidence</b> (hyperclique) bu gürültülü kuralları eler.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALT ŞERİT: VERİ TİPLERİ VE BENZERLİK ÖLÇÜLERİ -->
+  <div class="section" style="padding: 5.5px 9px;">
+    <div class="sec-title t-slate" style="margin: -5.5px -9px 5px -9px; font-size: 8.2pt;">
+      <span>5. VERİ NİTELİK TİPLERİ VE BENZERLİK / UZAKLIK SEÇİMİ (HIZLI ÖZET)</span>
+      <span class="en">Attribute Scales &amp; Proximity Selection</span>
+    </div>
+    <div class="grid-2">
+      <table>
+        <thead><tr><th>Ölçek</th><th>Anlamlı İşlem</th><th>Örnek</th><th>Kritik Ayrım</th></tr></thead>
+        <tbody>
+          <tr><td class="b">Nominal</td><td>=, ≠</td><td>ID, kan grubu, posta kodu</td><td>Sıra ve aritmetik anlamsız</td></tr>
+          <tr><td class="b">Ordinal</td><td>&lt;, &gt;</td><td>Not (A–F), 1–5 puan</td><td>Sıra var, aralıklar eşit değil</td></tr>
+          <tr><td class="b">Aralık (Int.)</td><td>+, −</td><td>°C, °F, takvim yılı</td><td>Sıfır keyfi (oran anlamsız)</td></tr>
+          <tr><td class="b">Oran (Ratio)</td><td>×, ÷</td><td>Kelvin, gelir, sayım</td><td>Gerçek sıfır var (oran anlamlı)</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Ölçü &amp; Formül</th><th>Ne Zaman? → Neden?</th></tr></thead>
+        <tbody>
+          <tr><td class="b">Jaccard = f₁₁/(f₁₁+f₁₀+f₀₁)</td><td>Asimetrik ikili (sepet) → 0–0 yokluğu önemsizdir (SMC şişirir)</td></tr>
+          <tr><td class="b">Kosinüs = (x·y)/(‖x‖‖y‖)</td><td>Doküman kelime frekansı → seyrek, uzunluktan bağımsız</td></tr>
+          <tr><td class="b">Korelasyon ∈ [−1, 1]</td><td>Zaman serisi şekli → öteleme/ölçek bağımsız (doğrusal olmayanı kaçırır)</td></tr>
+          <tr><td class="b">Minkowski (L₁/L₂/L∞)</td><td>Büyüklük önemliyse → farklı ölçekte önce normalize et</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DS 581 Data Mining — Mock Midterm Exam (SOLUTION KEY)</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 11mm 10mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.0pt;
+    line-height: 1.36;
+    color: #0f172a;
+    background: #fff;
+  }
+  .page {
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+  .exam-header {
+    border: 1.5px solid #0f172a;
+    border-radius: 4px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .exam-header .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+  .exam-header h1 { font-size: 10.6pt; font-weight: 800; letter-spacing: 0.15px; white-space: nowrap; }
+  .exam-header .tag {
+    font-size: 7.9pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .tag-exam { background: #1e293b; }
+  .tag-sol  { background: #0f766e; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.4pt;
+    margin-top: 3px;
+  }
+  .rules {
+    font-size: 7.9pt;
+    color: #334155;
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .q-title {
+    background: #1e293b;
+    color: #fff;
+    padding: 4.5px 9px;
+    font-size: 9.6pt;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-title-sol { background: #0f766e; }
+  .pts { font-weight: 600; color: #e2e8f0; }
+  p { margin-bottom: 4px; }
+  ol, ul { padding-left: 17px; margin-bottom: 4px; }
+  li { margin-bottom: 2.5px; }
+  table {
+    border-collapse: collapse;
+    margin: 4px 0 6px 0;
+    font-size: 8.1pt;
+  }
+  th, td {
+    border: 1px solid #64748b;
+    padding: 2.5px 6px;
+    text-align: center;
+  }
+  th { background: #e2e8f0; font-weight: 700; }
+  .b { font-weight: 700; }
+  .flex-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .ans-box {
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    padding: 5px 8px;
+    margin: 4px 0 7px 0;
+    background: #ffffff;
+  }
+  .ans-label {
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 21px,
+      #e2e8f0 21px,
+      #e2e8f0 22px
+    );
+  }
+  .sol-box {
+    border-left: 3px solid #0f766e;
+    background: #f0fdfa;
+    padding: 5.5px 9px;
+    margin: 5px 0 7px 0;
+    border-radius: 0 3px 3px 0;
+    font-size: 8.5pt;
+    line-height: 1.38;
+  }
+  .sol-box h3 {
+    font-size: 8.9pt;
+    color: #0f766e;
+    margin-bottom: 3px;
+  }
+  .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.0pt; }
+  .rubric {
+    float: right;
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #0f766e;
+    background: #ccfbf1;
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .blank-tbl td { height: 21px; }
+  .pg-num {
+    text-align: right;
+    font-size: 7.5pt;
+    color: #64748b;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: SOLUTION Q1 -->
+<div class="page">
+  <div class="exam-header" style="border-color:#0f766e; background:#f0fdfa;">
+    <div class="top">
+      <h1>ÖZYEĞİN UNIVERSITY · DS 581 DATA MINING — FALL 2026-27</h1>
+      <span class="tag tag-sol">COMPLETE SOLUTION KEY &amp; RUBRIC</span>
+    </div>
+    <div class="meta-row">
+      <div><b>Total:</b> 100 Points &nbsp;|&nbsp; <b>Format:</b> Open Books/Notes, NO Calculator</div>
+      <div><b>Companion Sheet:</b> DS581_Midterm_CheatSheet_EN.pdf</div>
+    </div>
+  </div>
+
+  <div class="q-title q-title-sol">
+    <span>Solution 1 — Decision Trees: ID3, C5.0, CART &amp; Pruning (HW 1 Style)</span>
+    <span class="pts">25 Points</span>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">4 pts</span>
+    <h3>1(a) Root Impurity &amp; UserID Trap</h3>
+    <p>Root node has <b>6 Yes, 6 No</b> (<i>n</i> = 12):</p>
+    <ul>
+      <li><b>Gini(Root)</b> = (2 × 6 × 6) / 12<sup>2</sup> = 72 / 144 = <b>0.500</b> &nbsp;|&nbsp; <b>Entropy(Root)</b> = <i>H</i>(6/12, 6/12) = <b>1.000</b> <i>(Table 1: (1,1))</i>.</li>
+      <li><b>UserID:</b> Produces 12 pure singleton leaves → Weighted Entropy = 0 → <b>IG = 1.000</b>, <b>SplitInfo = log<sub>2</sub>(12) = 3.585</b> <i>(Table 2 footer)</i>, GR = 1.000 / 3.585 = 0.279.</li>
+      <li><b>Why exclude:</b> Unique identifiers memorize each training record (zero impurity) but cannot generalize to unseen customers (severe <b>overfitting</b>). Must be removed prior to modeling.</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">9 pts</span>
+    <h3>1(b) ID3 (Information Gain) vs C5.0 (Gain Ratio)</h3>
+    <p><b>Attribute 1 — <span class="mono">Plan</span></b> (3 equal branches of size 4: Basic 4Y/0N, Standard 1Y/3N, Premium 1Y/3N):</p>
+    <ul>
+      <li><i>H</i>(Basic) = 0; <i>H</i>(Standard) = <i>H</i>(1,3) = <b>0.811</b>; <i>H</i>(Premium) = <i>H</i>(1,3) = <b>0.811</b> <i>(Table 1)</i>.</li>
+      <li>W_Ent(Plan) = (4/12)(0) + (4/12)(0.811) + (4/12)(0.811) = (8/12)(0.811) = <b>0.541</b> → <b>IG(Plan) = 1.000 − 0.541 = 0.459</b>.</li>
+      <li>SplitInfo(Plan) = log<sub>2</sub>(3) = <b>1.585</b> <i>(Table 2 footer)</i> → <b>GR(Plan) = 0.459 / 1.585 ≈ 0.290</b>.</li>
+    </ul>
+    <p><b>Attribute 2 — <span class="mono">AutoPay</span></b> (2 equal branches of size 6: No 5Y/1N, Yes 1Y/5N):</p>
+    <ul>
+      <li><i>H</i>(No) = <i>H</i>(1,5) = <b>0.650</b>; <i>H</i>(Yes) = <i>H</i>(1,5) = <b>0.650</b> <i>(Table 1)</i>.</li>
+      <li>W_Ent(AutoPay) = (6/12)(0.650) + (6/12)(0.650) = <b>0.650</b> → <b>IG(AutoPay) = 1.000 − 0.650 = 0.350</b>.</li>
+      <li>SplitInfo(AutoPay) = log<sub>2</sub>(2) = <b>1.000</b> → <b>GR(AutoPay) = 0.350 / 1.000 = 0.350</b>.</li>
+    </ul>
+    <p><b>Decisions &amp; Why Winner Changes:</b> <b>ID3 chooses <span class="mono">Plan</span></b> (0.459 &gt; 0.350), whereas <b>C5.0 chooses <span class="mono">AutoPay</span></b> (0.350 &gt; 0.290). Information gain favors multi-way splits (<span class="mono">Plan</span> has 3 branches), while Gain Ratio penalizes <span class="mono">Plan</span> by dividing by its larger SplitInfo = 1.585 vs 1.000.</p>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">7 pts</span>
+    <h3>1(c) CART (Binary Gini Splits)</h3>
+    <ul>
+      <li><b>Why <span class="mono">{Basic, Premium} vs {Standard}</span> is invalid:</b> <span class="mono">Plan</span> is <b>ordinal</b> (Basic &lt; Standard &lt; Premium); binary splits must preserve value ordering.</li>
+      <li><b>Valid Split 1 — <span class="mono">Plan ∈ {Basic} vs {Standard, Premium}</span>:</b> Left (4Y,0N) <i>G</i> = 0; Right (2Y,6N) <i>G</i>(2,6) = <b>0.375</b> <i>(Table 1)</i>.
+        <br>W_Gini = (4/12)(0) + (8/12)(0.375) = <b>0.250</b> (Gini Gain = 0.500 − 0.250 = 0.250).</li>
+      <li><b>Valid Split 2 — <span class="mono">Plan ∈ {Premium} vs {Basic, Standard}</span>:</b> Left (1Y,3N) <i>G</i> = 0.375; Right (5Y,3N) <i>G</i>(3,5) = <b>0.469</b> <i>(Table 1)</i>.
+        <br>W_Gini = (4/12)(0.375) + (8/12)(0.469) = 0.125 + 0.313 = <b>0.438</b>.</li>
+      <li><b>Valid Split 3 — <span class="mono">AutoPay: No vs Yes</span>:</b> Left (5Y,1N) <i>G</i> = 0.278; Right (1Y,5N) <i>G</i> = 0.278 <i>(Table 1)</i> → W_Gini = <b>0.278</b>.</li>
+      <li><b>CART Choice:</b> <b><span class="mono">Plan ∈ {Basic} vs {Standard, Premium}</span></b> achieves the lowest weighted Gini (<b>0.250</b> &lt; 0.278).</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">5 pts</span>
+    <h3>1(d) Pessimistic Error Post-Pruning (Ω = 0.5, <i>N</i> = 20)</h3>
+    <ul>
+      <li><b>Single Leaf (pruned, majority class Yes):</b> training errors = 6, <i>k</i> = 1 → <i>e</i><sub>gen</sub>(leaf) = (6 + 1 × 0.5) / 20 = <b>6.5 / 20 = 0.325</b>.</li>
+      <li><b>4-Leaf Subtree:</b> leaf errors = 1 + 1 + 2 + 1 = 5, <i>k</i> = 4 → <i>e</i><sub>gen</sub>(subtree) = (5 + 4 × 0.5) / 20 = <b>7.0 / 20 = 0.350</b>.</li>
+      <li><b>Decision:</b> Since 0.350 &gt; 0.325, <b>PRUNE the subtree</b> (replace with a single leaf labeled <span class="mono">Yes</span>).</li>
+    </ul>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Solution Key · Page 1 / 5</div>
+</div>
+
+<!-- PAGE 2: SOLUTION Q2 -->
+<div class="page">
+  <div class="q-title q-title-sol">
+    <span>Solution 2 — ROC Curve, AUC &amp; Confusion Matrix (HW 2 Style)</span>
+    <span class="pts">25 Points</span>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">8 pts + 5 pts</span>
+    <h3>2(a) &amp; 2(b) Sorted Leaves, ROC Table &amp; Plotted ROC Curve</h3>
+    <p>Verify totals across the 6 leaves (Nodes 9, 10, 4, 7, 8, 6): <i>P</i> = 5+8+6+6+0+0 = <b>25</b>, <i>N</i> = 0+2+4+9+5+5 = <b>25</b> ✓. Merge tied <b>Node 8 + Node 6</b> (both score 0.00).</p>
+    <div class="flex-row" style="align-items:center;">
+      <div style="flex:1;">
+        <table style="width:100%; font-size:8pt; background:#fff;">
+          <thead><tr><th>Threshold / Leaf</th><th>Score</th><th>+ / −</th><th>Cum TP</th><th>Cum FP</th><th>FPR (x)</th><th>TPR (y)</th></tr></thead>
+          <tbody>
+            <tr><td>Start (&gt;1.00)</td><td>—</td><td>0 / 0</td><td>0</td><td>0</td><td><b>0.00</b></td><td><b>0.00</b></td></tr>
+            <tr><td>Node 9</td><td>1.00</td><td>5 / 0</td><td>5</td><td>0</td><td><b>0.00</b></td><td><b>0.20</b></td></tr>
+            <tr><td>Node 10</td><td>0.80</td><td>8 / 2</td><td>13</td><td>2</td><td><b>0.08</b></td><td><b>0.52</b></td></tr>
+            <tr style="background:#fef3c7;"><td><b>Node 4 (t≥0.50)*</b></td><td><b>0.60</b></td><td>6 / 4</td><td><b>19</b></td><td><b>6</b></td><td><b>0.24</b></td><td><b>0.76</b></td></tr>
+            <tr><td>Node 7</td><td>0.40</td><td>6 / 9</td><td>25</td><td>15</td><td><b>0.60</b></td><td><b>1.00</b></td></tr>
+            <tr><td>Node 8 + Node 6</td><td>0.00</td><td>0 / 10</td><td>25</td><td>25</td><td><b>1.00</b></td><td><b>1.00</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:0 0 200px; text-align:center;">
+        
+<svg viewBox="0 0 220 202" width="195" height="178" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <line x1="42.0" y1="14" x2="42.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="174.0" x2="202" y2="174.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="42.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.0</text><text x="36" y="176.5" font-size="7.5" text-anchor="end" fill="#334155">0.0</text><line x1="74.0" y1="14" x2="74.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="142.0" x2="202" y2="142.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="74.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.2</text><text x="36" y="144.5" font-size="7.5" text-anchor="end" fill="#334155">0.2</text><line x1="106.0" y1="14" x2="106.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="110.0" x2="202" y2="110.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="106.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.4</text><text x="36" y="112.5" font-size="7.5" text-anchor="end" fill="#334155">0.4</text><line x1="138.0" y1="14" x2="138.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="77.99999999999999" x2="202" y2="77.99999999999999" stroke="#cbd5e1" stroke-width="0.7"/><text x="138.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.6</text><text x="36" y="80.49999999999999" font-size="7.5" text-anchor="end" fill="#334155">0.6</text><line x1="170.0" y1="14" x2="170.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="46.0" x2="202" y2="46.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="170.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.8</text><text x="36" y="48.5" font-size="7.5" text-anchor="end" fill="#334155">0.8</text><line x1="202.0" y1="14" x2="202.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="14.0" x2="202" y2="14.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="202.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">1.0</text><text x="36" y="16.5" font-size="7.5" text-anchor="end" fill="#334155">1.0</text>
+  <line x1="42" y1="174" x2="202" y2="14" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="42" y="14" width="160" height="160" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+  
+        <polygon points="42.0,174.0 42.0,142.0 54.8,90.8 80.4,52.4 138.0,14.0 202.0,14.0 202.0,174.0 42.0,174.0" fill="#99f6e4" fill-opacity="0.45"/>
+        <polyline points="42.0,174.0 42.0,142.0 54.8,90.8 80.4,52.4 138.0,14.0 202.0,14.0" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+        <circle cx="42.0" cy="174.0" r="2.8" fill="#0f766e"/><circle cx="42.0" cy="142.0" r="2.8" fill="#0f766e"/><circle cx="54.8" cy="90.8" r="2.8" fill="#0f766e"/><circle cx="80.4" cy="52.4" r="2.8" fill="#0f766e"/><circle cx="138.0" cy="14.0" r="2.8" fill="#0f766e"/><circle cx="202.0" cy="14.0" r="2.8" fill="#0f766e"/>
+        <text x="48.0" y="144.0" font-size="6.8" font-weight="700" fill="#0f172a">(0, 0.20)</text><text x="60.8" y="94.8" font-size="6.8" font-weight="700" fill="#0f172a">(0.08, 0.52)</text><text x="86.4" y="56.4" font-size="6.8" font-weight="700" fill="#0f172a">(0.24, 0.76)</text><text x="134.0" y="25.0" font-size="6.8" font-weight="700" fill="#0f172a">(0.60, 1.00)</text>
+        <text x="128" y="138" font-size="9" font-weight="700" fill="#0f766e">AUC = 0.848</text>
+        
+  <text x="122" y="198" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f172a">FPR (False Positive Rate)</text>
+  <text x="12" y="94" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 12 94)">TPR (True Positive Rate)</text>
+</svg>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">6 pts</span>
+    <h3>2(c) Exact AUC via Trapezoidal Rule &amp; Justification</h3>
+    <p>Formula: AUC = Σ (FPR<sub>i</sub> − FPR<sub>i−1</sub>) × (TPR<sub>i−1</sub> + TPR<sub>i</sub>) / 2</p>
+    <ul>
+      <li>Segment 1: (0.00, 0.00) → (0.00, 0.20): Δx = 0 → <b>0.0000</b></li>
+      <li>Segment 2: (0.00, 0.20) → (0.08, 0.52): 0.08 × (0.20 + 0.52)/2 = 0.08 × 0.36 = <b>0.0288</b></li>
+      <li>Segment 3: (0.08, 0.52) → (0.24, 0.76): 0.16 × (0.52 + 0.76)/2 = 0.16 × 0.64 = <b>0.1024</b></li>
+      <li>Segment 4: (0.24, 0.76) → (0.60, 1.00): 0.36 × (0.76 + 1.00)/2 = 0.36 × 0.88 = <b>0.3168</b></li>
+      <li>Segment 5: (0.60, 1.00) → (1.00, 1.00): 0.40 × (1.00 + 1.00)/2 = 0.40 × 1.00 = <b>0.4000</b></li>
+    </ul>
+    <p><b>Total AUC</b> = 0 + 0.0288 + 0.1024 + 0.3168 + 0.4000 = <b>0.848</b> <i>(Check: Σ ΔFPR = 0.08 + 0.16 + 0.36 + 0.40 = 1.00 ✓)</i>.</p>
+    <p><b>Why Trapezoids:</b> All records in a mixed leaf share the exact same posterior probability score, creating a diagonal line segment in ROC space whose area is a trapezoid.</p>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">6 pts</span>
+    <h3>2(d) Confusion Matrix at t ≥ 0.50 &amp; Business Recommendation</h3>
+    <p>Leaves predicted Positive (<span class="mono">Default = 1</span>): <b>Nodes 9, 10, 4</b>; Negative (<span class="mono">Paid = 0</span>): <b>Nodes 7, 8, 6</b>.</p>
+    <ul>
+      <li><b>TP = 19</b>, <b>FP = 6</b>, <b>FN = 6</b>, <b>TN = 19</b> (Total = 50).</li>
+      <li><b>Accuracy</b> = (19 + 19) / 50 = <b>0.76</b> (76%) &nbsp;|&nbsp; <b>Precision</b> = 19 / (19 + 6) = 19 / 25 = <b>0.76</b></li>
+      <li><b>Recall (TPR)</b> = 19 / 25 = <b>0.76</b> &nbsp;|&nbsp; <b>F<sub>1</sub></b> = (2 × 19) / (38 + 6 + 6) = 38 / 50 = <b>0.76</b></li>
+      <li><b>Recommendation:</b> The bank should <b>LOWER the threshold</b> (e.g., to <b>t ≥ 0.40</b>, including Node 7). That raises Recall from 76% to <b>100%</b> (eliminating all 6 costly FN defaults), even though FPR increases from 24% to 60%, which is justified when FN costs 10× more than FP.</li>
+    </ul>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Solution Key · Page 2 / 5</div>
+</div>
+
+<!-- PAGE 3: SOLUTION Q3 -->
+<div class="page">
+  <div class="q-title q-title-sol">
+    <span>Solution 3 — K-Means Clustering: Raw vs [0, 1] Normalized (HW 3 Style)</span>
+    <span class="pts">20 Points</span>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">7 pts</span>
+    <h3>3(a) Trial 1 — Raw Data (M<sub>1</sub> = C1(2000, 20), M<sub>2</sub> = C5(12000, 80))</h3>
+    <p><b>Iteration 1 (compare squared distances <i>d</i><sup>2</sup> — no square roots needed):</b></p>
+    <table style="width:100%; font-size:8pt; background:#fff;">
+      <thead><tr><th>City</th><th>(Salary, Green)</th><th>d²(·, M₁) to (2000, 20)</th><th>d²(·, M₂) to (12000, 80)</th><th>Cluster</th></tr></thead>
+      <tbody>
+        <tr><td><b>C1</b></td><td>(2000, 20)</td><td><b>0</b></td><td>10000² + 60² = 100,003,600</td><td><b>C1</b></td></tr>
+        <tr><td><b>C2</b></td><td>(4000, 80)</td><td>2000² + 60² = <b>4,003,600</b></td><td>8000² + 0 = 64,000,000</td><td><b>C1</b></td></tr>
+        <tr><td><b>C3</b></td><td>(6000, 20)</td><td>4000² + 0 = <b>16,000,000</b></td><td>6000² + 60² = 36,003,600</td><td><b>C1</b></td></tr>
+        <tr><td><b>C4</b></td><td>(10000, 20)</td><td>8000² + 0 = 64,000,000</td><td>2000² + 60² = <b>4,003,600</b></td><td><b>C2</b></td></tr>
+        <tr><td><b>C5</b></td><td>(12000, 80)</td><td>10000² + 60² = 100,003,600</td><td><b>0</b></td><td><b>C2</b></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Clusters: <b>Cluster 1 = {C1, C2, C3}</b>, <b>Cluster 2 = {C4, C5}</b> (Iter 1 SSE = 24,007,200).</li>
+      <li><b>New Centroids:</b> M<sub>1</sub> = ((2000+4000+6000)/3, (20+80+20)/3) = <b>(4000, 40)</b>; M<sub>2</sub> = ((10000+12000)/2, (20+80)/2) = <b>(11000, 50)</b>.</li>
+      <li><b>Iteration 2 (convergence check):</b> C1 → d²(M<sub>1</sub>) = 4,000,400; C2 → d²(M<sub>1</sub>) = 1,600; C3 → d²(M<sub>1</sub>) = 4,000,400 &lt; d²(M<sub>2</sub>) = 25,000,900; C4 → d²(M<sub>2</sub>) = 1,000,900; C5 → d²(M<sub>2</sub>) = 1,000,900. <b>No city changes cluster → CONVERGED!</b></li>
+      <li><b>Final Raw SSE</b> = 4,000,400 + 1,600 + 4,000,400 + 1,000,900 + 1,000,900 = <b>10,004,200</b>.</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">8 pts</span>
+    <h3>3(b) Trial 2 — [0, 1] Min-Max Normalized Data</h3>
+    <p>Salary range: [2000, 12000] → span = 10,000. Green Space range: [20, 80] → span = 60. Initial M<sub>1</sub> = (0.0, 0.0), M<sub>2</sub> = (1.0, 1.0):</p>
+    <table style="width:100%; font-size:8pt; background:#fff;">
+      <thead><tr><th>City</th><th>Normalized (x₁', x₂')</th><th>d²(·, M₁) to (0, 0)</th><th>d²(·, M₂) to (1, 1)</th><th>Cluster</th></tr></thead>
+      <tbody>
+        <tr><td><b>C1</b></td><td>(0.0, 0.0)</td><td><b>0.00</b></td><td>2.00</td><td><b>C1</b></td></tr>
+        <tr style="background:#fef3c7;"><td><b>C2</b></td><td>(0.2, 1.0)</td><td>0.04 + 1.00 = 1.04</td><td>0.64 + 0.00 = <b>0.64</b></td><td><b>C2 (shifted!)</b></td></tr>
+        <tr><td><b>C3</b></td><td>(0.4, 0.0)</td><td>0.16 + 0.00 = <b>0.16</b></td><td>0.36 + 1.00 = 1.36</td><td><b>C1</b></td></tr>
+        <tr style="background:#fef3c7;"><td><b>C4</b></td><td>(0.8, 0.0)</td><td>0.64 + 0.00 = <b>0.64</b></td><td>0.04 + 1.00 = 1.04</td><td><b>C1 (shifted!)</b></td></tr>
+        <tr><td><b>C5</b></td><td>(1.0, 1.0)</td><td>2.00</td><td><b>0.00</b></td><td><b>C2</b></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Clusters: <b>Cluster 1 = {C1, C3, C4}</b>, <b>Cluster 2 = {C2, C5}</b> (Iter 1 SSE = 1.44).</li>
+      <li><b>New Centroids:</b> M<sub>1</sub> = ((0.0+0.4+0.8)/3, 0.0) = <b>(0.4, 0.0)</b>; M<sub>2</sub> = ((0.2+1.0)/2, 1.0) = <b>(0.6, 1.0)</b>.</li>
+      <li><b>Iteration 2:</b> C1 → 0.16, C3 → 0.00, C4 → 0.16 (all closer to M<sub>1</sub>); C2 → 0.16, C5 → 0.16 (both closer to M<sub>2</sub>). <b>CONVERGED!</b></li>
+      <li><b>Final Normalized SSE</b> = 0.16 + 0.00 + 0.16 + 0.16 + 0.16 = <b>0.64</b>.</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">5 pts</span>
+    <h3>3(c) Interpretation &amp; K-Means Limitations</h3>
+    <ul>
+      <li><b>Shifted Cities:</b> <b>C2</b> moved from Cluster 1 → Cluster 2, and <b>C4</b> moved from Cluster 2 → Cluster 1.</li>
+      <li><b>Why:</b> In raw data, <span class="mono">Avg Salary</span> has a 10,000 range vs 60 for <span class="mono">Green Space</span>. Because Euclidean distance squares differences, salary terms (~10<sup>7</sup>) completely drown out green space (~10<sup>3</sup>), clustering solely by salary. Normalization gives both features equal weight, grouping low-green cities {C1, C3, C4} together and high-green cities {C2, C5} together.</li>
+      <li><b>Limitation &amp; Init Fix:</b> K-Means fails on non-globular shapes, varying cluster sizes/densities, and outliers (and converges only to a local minimum). Initialization fix: <b>K-Means++</b>, <b>multiple random runs</b> (pick lowest SSE), or <b>Bisecting K-Means</b>.</li>
+    </ul>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Solution Key · Page 3 / 5</div>
+</div>
+
+<!-- PAGE 4: SOLUTION Q4 -->
+<div class="page">
+  <div class="q-title q-title-sol">
+    <span>Solution 4 — Association Rule Mining: Apriori &amp; Lift (HW 4 Style)</span>
+    <span class="pts">20 Points</span>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">8 pts</span>
+    <h3>4(a) Step-by-Step Apriori (<i>N</i> = 10, σ<sub>min</sub> = 3)</h3>
+    <ul>
+      <li><b>C<sub>1</sub> → F<sub>1</sub>:</b> B:8 ✓, C:5 ✓, M:5 ✓, S:4 ✓, T:2 ✗ (dropped) → <b>F<sub>1</sub> = { {B}:8, {C}:5, {M}:5, {S}:4 }</b>.</li>
+      <li><b>C<sub>2</sub> → F<sub>2</sub></b> (6 pairs): <span class="mono">{B,C}:3 ✓, {B,M}:4 ✓, {B,S}:3 ✓, {C,M}:1 ✗, {C,S}:1 ✗, {M,S}:3 ✓</span>.
+        <br>→ <b>F<sub>2</sub> = { {B,C}:3, {B,M}:4, {B,S}:3, {M,S}:3 }</b>.</li>
+      <li><b>C<sub>3</sub> Generation (F<sub>2</sub> × F<sub>2</sub>) &amp; Pruning:</b>
+        <ul>
+          <li><span class="mono">{B,C} + {B,M} → {B,C,M}</span>: subset <span class="mono">{C,M} ∉ F₂</span> → <b>PRUNED before DB scan!</b></li>
+          <li><span class="mono">{B,C} + {B,S} → {B,C,S}</span>: subset <span class="mono">{C,S} ∉ F₂</span> → <b>PRUNED before DB scan!</b></li>
+          <li><span class="mono">{B,M} + {B,S} → {B,M,S}</span>: all 2-subsets (<span class="mono">{B,M}, {B,S}, {M,S}</span>) ∈ F<sub>2</sub> → <b>Survives pruning!</b></li>
+        </ul>
+      </li>
+      <li><b>Why pruned:</b> By the Apriori principle (anti-monotone property of support), any candidate containing an infrequent (<i>k</i>−1)-subset cannot be frequent and is discarded without scanning the database.</li>
+      <li><b>F<sub>3</sub>:</b> Count <span class="mono">{B,M,S}</span> in DB (T1, T4, T9) = 3 ≥ 3 → <b>F<sub>3</sub> = { {B, M, S}: 3 }</b>. Only one 3-itemset exists → stop.</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">6 pts</span>
+    <h3>4(b) Strong Rules from F<sub>2</sub> (minconf ≥ 60%)</h3>
+    <p><i>(Weak rules dropped: B→C 3/8 = 37.5%, B→M 4/8 = 50%, B→S 3/8 = 37.5%.)</i></p>
+    <table style="width:100%; font-size:8.2pt; background:#fff;">
+      <thead><tr><th>Strong Rule</th><th>Support</th><th>Confidence</th><th>Lift = c(X→Y) / s(Y)</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td><b>C → B</b></td><td>3/10 = 30%</td><td>3/5 = <b>60%</b></td><td>0.60 / 0.80 = <b>0.750</b></td><td>Negative (&lt;1)</td></tr>
+        <tr><td><b>S → B</b></td><td>3/10 = 30%</td><td>3/4 = <b>75%</b></td><td>0.75 / 0.80 = <b>0.9375</b></td><td>Negative (&lt;1)</td></tr>
+        <tr><td><b>M → B</b></td><td>4/10 = 40%</td><td>4/5 = <b>80%</b></td><td>0.80 / 0.80 = <b>1.000</b></td><td>Independent (=1)</td></tr>
+        <tr><td><b>M → S</b></td><td>3/10 = 30%</td><td>3/5 = <b>60%</b></td><td>0.60 / 0.40 = <b>1.500</b></td><td><b>Positive (&gt;1)</b></td></tr>
+        <tr><td><b>S → M</b></td><td>3/10 = 30%</td><td>3/4 = <b>75%</b></td><td>0.75 / 0.50 = <b>1.500</b></td><td><b>Positive (&gt;1)</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">3 pts</span>
+    <h3>4(c) Lift Interpretation</h3>
+    <ul>
+      <li><b>Misleading (Negative):</b> <b>C → B</b> (Lift = 0.75) and <b>S → B</b> (Lift = 0.9375) — despite high confidence, baseline <i>s</i>(B) = 80% is higher, so buying Cheese or Sugar actually lowers the probability of buying Bread.</li>
+      <li><b>Independent:</b> <b>M → B</b> (Lift = 1.00) — <i>P</i>(B | M) = 80% = <i>P</i>(B) (no dependence).</li>
+      <li><b>True Positive Association:</b> <b>M → S</b> and <b>S → M</b> (Lift = 1.50 &gt; 1 — buying one increases the probability of the other by 50%).</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">3 pts</span>
+    <h3>4(d) Strong Rules from F<sub>3</sub> = { {B, M, S} } (σ = 3, 6 candidates)</h3>
+    <ul>
+      <li><b>1-item RHS:</b> <b>BM → S</b> (3/4 = 75% ✓), <b>BS → M</b> (3/3 = 100% ✓), <b>MS → B</b> (3/3 = 100% ✓). <i>(All pass → no 2-RHS rule can be pruned.)</i></li>
+      <li><b>2-item RHS:</b> B → MS (3/8 = 37.5% ✗), <b>M → BS</b> (3/5 = 60% ✓), <b>S → BM</b> (3/4 = 75% ✓).</li>
+      <li><b>Strong rules (5 total):</b> <span class="mono">BM→S, BS→M, MS→B, M→BS, S→BM</span>.</li>
+    </ul>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Solution Key · Page 4 / 5</div>
+</div>
+
+<!-- PAGE 5: SOLUTION Q5 -->
+<div class="page">
+  <div class="q-title q-title-sol">
+    <span>Solution 5 — Data Attributes, Proximity Measures &amp; Hierarchical Clustering</span>
+    <span class="pts">10 Points</span>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">4 pts</span>
+    <h3>5(a) Attribute Scales &amp; Types (1 pt each)</h3>
+    <ul>
+      <li><b>(i) Temperature in °C:</b> <b>Interval, Continuous</b> — differences are meaningful, but 0 °C is arbitrary (no true zero; 20 °C is not twice as hot as 10 °C).</li>
+      <li><b>(ii) Movie rating (1–5 stars):</b> <b>Ordinal, Discrete</b> — finite ordered categories, but intervals between consecutive stars are not guaranteed equal.</li>
+      <li><b>(iii) Number of items purchased:</b> <b>Ratio, Discrete</b> — integer counts with a true zero (0 items means none; 6 is twice as many as 3).</li>
+      <li><b>(iv) Postal / ZIP code:</b> <b>Nominal, Discrete</b> — numeric labels used only to distinguish regions; order and arithmetic are meaningless.</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">3 pts</span>
+    <h3>5(b) SMC vs Jaccard</h3>
+    <p>Comparing <span class="mono">x = (1,0,0,1,0,0,0,0,0,0)</span> and <span class="mono">y = (0,0,0,1,0,0,1,0,0,0)</span>:</p>
+    <ul>
+      <li><i>f</i><sub>11</sub> = 1 (pos 4), <i>f</i><sub>10</sub> = 1 (pos 1), <i>f</i><sub>01</sub> = 1 (pos 7), <i>f</i><sub>00</sub> = 7.</li>
+      <li><b>SMC</b> = (<i>f</i><sub>11</sub> + <i>f</i><sub>00</sub>) / (<i>f</i><sub>11</sub> + <i>f</i><sub>10</sub> + <i>f</i><sub>01</sub> + <i>f</i><sub>00</sub>) = (1 + 7) / 10 = <b>0.80</b>.</li>
+      <li><b>Jaccard</b> = <i>f</i><sub>11</sub> / (<i>f</i><sub>11</sub> + <i>f</i><sub>10</sub> + <i>f</i><sub>01</sub>) = 1 / (1 + 1 + 1) = <b>1/3 ≈ 0.333</b>.</li>
+      <li><b>Choice:</b> <b>Jaccard</b> is appropriate for market basket data because purchase vectors are <b>asymmetric binary</b>: mutual absence (0–0 matches, items neither customer bought) is not meaningful and artificially inflates SMC.</li>
+    </ul>
+  </div>
+
+  <div class="sol-box">
+    <span class="rubric">3 pts</span>
+    <h3>5(c) Single-Link (MIN) vs Complete-Link (MAX)</h3>
+    <ul>
+      <li><b>Single-Link (MIN — closest pair):</b>
+        <br><i>Strength:</i> Can capture <b>non-elliptical / irregular</b> cluster shapes.
+        <br><i>Weakness:</i> Sensitive to <b>noise / outliers</b> and suffers from the <b>chaining effect</b> (merging distinct clusters via a chain of noisy points).</li>
+      <li><b>Complete-Link (MAX — farthest pair):</b>
+        <br><i>Strength:</i> <b>Less susceptible to noise and outliers</b>; avoids chaining.
+        <br><i>Weakness:</i> Tends to <b>break large clusters</b> and is <b>biased toward globular (spherical)</b> clusters.</li>
+    </ul>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Solution Key · Page 5 / 5</div>
+</div>
+
+</body>
+</html>

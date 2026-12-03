@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DS 581 Data Mining — Mock Midterm Exam (Blank)</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 11mm 10mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.0pt;
+    line-height: 1.36;
+    color: #0f172a;
+    background: #fff;
+  }
+  .page {
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+  .exam-header {
+    border: 1.5px solid #0f172a;
+    border-radius: 4px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .exam-header .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+  .exam-header h1 { font-size: 10.6pt; font-weight: 800; letter-spacing: 0.15px; white-space: nowrap; }
+  .exam-header .tag {
+    font-size: 7.9pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .tag-exam { background: #1e293b; }
+  .tag-sol  { background: #0f766e; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.4pt;
+    margin-top: 3px;
+  }
+  .rules {
+    font-size: 7.9pt;
+    color: #334155;
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .q-title {
+    background: #1e293b;
+    color: #fff;
+    padding: 4.5px 9px;
+    font-size: 9.6pt;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-title-sol { background: #0f766e; }
+  .pts { font-weight: 600; color: #e2e8f0; }
+  p { margin-bottom: 4px; }
+  ol, ul { padding-left: 17px; margin-bottom: 4px; }
+  li { margin-bottom: 2.5px; }
+  table {
+    border-collapse: collapse;
+    margin: 4px 0 6px 0;
+    font-size: 8.1pt;
+  }
+  th, td {
+    border: 1px solid #64748b;
+    padding: 2.5px 6px;
+    text-align: center;
+  }
+  th { background: #e2e8f0; font-weight: 700; }
+  .b { font-weight: 700; }
+  .flex-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .ans-box {
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    padding: 5px 8px;
+    margin: 4px 0 7px 0;
+    background: #ffffff;
+  }
+  .ans-label {
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 21px,
+      #e2e8f0 21px,
+      #e2e8f0 22px
+    );
+  }
+  .sol-box {
+    border-left: 3px solid #0f766e;
+    background: #f0fdfa;
+    padding: 5.5px 9px;
+    margin: 5px 0 7px 0;
+    border-radius: 0 3px 3px 0;
+    font-size: 8.5pt;
+    line-height: 1.38;
+  }
+  .sol-box h3 {
+    font-size: 8.9pt;
+    color: #0f766e;
+    margin-bottom: 3px;
+  }
+  .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.0pt; }
+  .rubric {
+    float: right;
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #0f766e;
+    background: #ccfbf1;
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .blank-tbl td { height: 21px; }
+  .pg-num {
+    text-align: right;
+    font-size: 7.5pt;
+    color: #64748b;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: HEADER + QUESTION 1 -->
+<div class="page">
+  <div class="exam-header">
+    <div class="top">
+      <h1>ÖZYEĞİN UNIVERSITY · DS 581 DATA MINING — FALL 2026-27</h1>
+      <span class="tag tag-exam">MOCK MIDTERM EXAM</span>
+    </div>
+    <div class="meta-row">
+      <div><b>Name / Surname:</b> ___________________________________</div>
+      <div><b>Student ID:</b> ___________________</div>
+      <div><b>Score:</b> _____ / 100</div>
+    </div>
+    <div class="rules">
+      <b>Duration:</b> 90 Minutes &nbsp;|&nbsp; <b>Policy:</b> Open books &amp; printed notes / cheat sheet allowed. <b>NO calculators, phones, or electronic devices.</b> Leave exact fractions or use your printed lookup tables. Show all intermediate steps and brief justifications for full credit.
+    </div>
+  </div>
+
+  <div class="q-title">
+    <span>Question 1 — Decision Trees: ID3, C5.0, CART &amp; Pruning (HW 1 Style)</span>
+    <span class="pts">25 Points</span>
+  </div>
+
+  <div class="flex-row">
+    <div style="flex: 0 0 255px;">
+      <p style="font-size:8.2pt;">A telecom company predicts customer churn (<b>Churn: Yes / No</b>) from 12 records (<b>Plan</b> is <i>ordinal</i>: Basic &lt; Standard &lt; Premium):</p>
+      <table style="width:100%; font-size:7.8pt;">
+        <thead><tr><th>UserID</th><th>Plan</th><th>AutoPay</th><th>Churn</th></tr></thead>
+        <tbody>
+          <tr><td>U1</td><td>Basic</td><td>No</td><td>Yes</td></tr>
+          <tr><td>U2</td><td>Basic</td><td>No</td><td>Yes</td></tr>
+          <tr><td>U3</td><td>Basic</td><td>No</td><td>Yes</td></tr>
+          <tr><td>U4</td><td>Basic</td><td>No</td><td>Yes</td></tr>
+          <tr><td>U5</td><td>Standard</td><td>No</td><td>Yes</td></tr>
+          <tr><td>U6</td><td>Standard</td><td>No</td><td>No</td></tr>
+          <tr><td>U7</td><td>Standard</td><td>Yes</td><td>No</td></tr>
+          <tr><td>U8</td><td>Standard</td><td>Yes</td><td>No</td></tr>
+          <tr><td>U9</td><td>Premium</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>U10</td><td>Premium</td><td>Yes</td><td>No</td></tr>
+          <tr><td>U11</td><td>Premium</td><td>Yes</td><td>No</td></tr>
+          <tr><td>U12</td><td>Premium</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="flex: 1;">
+      <ol type="a" style="font-size:8.4pt;">
+        <li><b>(4 pts)</b> Compute the <b>Gini index</b> and <b>Entropy</b> of the root node. Explain why <span class="mono">UserID</span> must NOT be chosen as the root split (state its IG and SplitInfo).</li>
+        <li><b>(9 pts)</b> Excluding <span class="mono">UserID</span>, determine which attribute is selected at the root by <b>ID3 (Information Gain)</b> and by <b>C5.0 (Gain Ratio)</b>. Explain why the winner changes (or stays the same).</li>
+        <li><b>(7 pts)</b> For <b>CART (binary Gini splits)</b>, explain why <span class="mono">{Basic, Premium} vs {Standard}</span> is invalid. Evaluate all valid binary splits of <span class="mono">Plan</span> and <span class="mono">AutoPay</span> and state CART's root split.</li>
+        <li><b>(5 pts)</b> <i>Post-Pruning:</i> A node with <b>14 Yes, 6 No</b> records is split into 4 leaves with class counts <span class="mono">(8Y,1N), (3Y,1N), (2Y,2N), (1Y,2N)</span>. Using pessimistic error with penalty <b>Ω = 0.5</b> per leaf, should this subtree be pruned?</li>
+      </ol>
+      <div class="ans-box ruled" style="height: 152px;">
+        <div class="ans-label">Answer 1(a) — Root Impurity &amp; UserID Trap</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 185px;">
+    <div class="ans-label">Answer 1(b) — ID3 (Information Gain) vs C5.0 (Gain Ratio)</div>
+  </div>
+
+  <div class="flex-row">
+    <div class="ans-box ruled" style="flex:1.2; height: 155px; margin-bottom:0;">
+      <div class="ans-label">Answer 1(c) — CART (Binary Gini Splits)</div>
+    </div>
+    <div class="ans-box ruled" style="flex:0.8; height: 155px; margin-bottom:0;">
+      <div class="ans-label">Answer 1(d) — Pessimistic Error Pruning (Ω = 0.5)</div>
+    </div>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Exam · Page 1 / 5</div>
+</div>
+
+<!-- PAGE 2: QUESTION 2 -->
+<div class="page">
+  <div class="q-title">
+    <span>Question 2 — ROC Curve, AUC &amp; Confusion Matrix from a Decision Tree (HW 2 Style)</span>
+    <span class="pts">25 Points</span>
+  </div>
+
+  <p style="font-size:8.5pt;">The CRT decision tree below predicts loan default (<b>Category 1 = Default [Positive]</b>, <b>Category 0 = Paid [Negative]</b>) on <b>50 test loans</b> (<i>P</i> = 25, <i>N</i> = 25):</p>
+
+  
+<svg viewBox="0 0 740 250" width="100%" style="max-height: 215px; display:block; margin: 4px auto;" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <style>
+    .nb { fill:#ffffff; stroke:#1e293b; stroke-width:1.1; }
+    .lf { fill:#f8fafc; stroke:#0f766e; stroke-width:1.4; }
+    .nh { fill:#1e293b; }
+    .lh { fill:#0f766e; }
+    .ht { fill:#ffffff; font-size:8.5px; font-weight:700; text-anchor:middle; }
+    .bt { fill:#0f172a; font-size:8px; }
+    .bb { fill:#0f172a; font-size:8px; font-weight:700; }
+    .el { fill:#334155; font-size:8px; font-weight:700; text-anchor:middle; }
+    .ln { stroke:#475569; stroke-width:1.1; fill:none; }
+  </style>
+
+  <!-- Edges -->
+  <path class="ln" d="M 370 46 L 370 57 L 195 57 L 195 68"/>
+  <path class="ln" d="M 370 57 L 545 57 L 545 68"/>
+  <rect x="342" y="46.5" width="56" height="9.5" fill="#ffffff"/>
+  <text class="el" x="370" y="54">DebtRatio</text>
+  <text class="el" x="265" y="65">&lt;= 40%</text>
+  <text class="el" x="475" y="65">&gt; 40%</text>
+
+  <path class="ln" d="M 195 114 L 195 125 L 115 125 L 115 136"/>
+  <path class="ln" d="M 195 125 L 285 125 L 285 136"/>
+  <rect x="160" y="114.5" width="70" height="9.5" fill="#ffffff"/>
+  <text class="el" x="195" y="122">LatePayments</text>
+  <text class="el" x="148" y="133">= 0</text>
+  <text class="el" x="245" y="133">&gt;= 1</text>
+
+  <path class="ln" d="M 545 114 L 545 125 L 470 125 L 470 136"/>
+  <path class="ln" d="M 545 125 L 650 125 L 650 136"/>
+  <rect x="518" y="114.5" width="54" height="9.5" fill="#ffffff"/>
+  <text class="el" x="545" y="122">Collateral</text>
+  <text class="el" x="500" y="133">No</text>
+  <text class="el" x="605" y="133">Yes</text>
+
+  <path class="ln" d="M 115 182 L 115 193 L 60 193 L 60 202"/>
+  <path class="ln" d="M 115 193 L 180 193 L 180 202"/>
+  <rect x="88" y="182.5" width="54" height="9.5" fill="#ffffff"/>
+  <text class="el" x="115" y="190">Employed</text>
+  <text class="el" x="80" y="200">No</text>
+  <text class="el" x="155" y="200">Yes</text>
+
+  <path class="ln" d="M 470 182 L 470 193 L 410 193 L 410 202"/>
+  <path class="ln" d="M 470 193 L 535 193 L 535 202"/>
+  <rect x="438" y="182.5" width="64" height="9.5" fill="#ffffff"/>
+  <text class="el" x="470" y="190">PriorDefault</text>
+  <text class="el" x="430" y="200">Yes</text>
+  <text class="el" x="510" y="200">No</text>
+
+  <!-- Node 0 -->
+  <rect class="nb" x="315" y="2" width="110" height="44" rx="2"/>
+  <rect class="nh" x="315" y="2" width="110" height="12" rx="1"/>
+  <text class="ht" x="370" y="11">Node 0 (Is Default)</text>
+  <text class="bt" x="320" y="23">0 (Paid):    50.0%   25</text>
+  <text class="bt" x="320" y="33">1 (Def):     50.0%   25</text>
+  <text class="bb" x="320" y="43">Total:      100.0%   50</text>
+
+  <!-- Node 1 -->
+  <rect class="nb" x="140" y="68" width="110" height="46" rx="2"/>
+  <rect class="nh" x="140" y="68" width="110" height="12" rx="1"/>
+  <text class="ht" x="195" y="77">Node 1</text>
+  <text class="bt" x="145" y="90">0 (Paid):    60.0%   18</text>
+  <text class="bt" x="145" y="100">1 (Def):     40.0%   12</text>
+  <text class="bb" x="145" y="110">Total:       60.0%   30</text>
+
+  <!-- Node 2 -->
+  <rect class="nb" x="490" y="68" width="110" height="46" rx="2"/>
+  <rect class="nh" x="490" y="68" width="110" height="12" rx="1"/>
+  <text class="ht" x="545" y="77">Node 2</text>
+  <text class="bt" x="495" y="90">0 (Paid):    35.0%    7</text>
+  <text class="bt" x="495" y="100">1 (Def):     65.0%   13</text>
+  <text class="bb" x="495" y="110">Total:       40.0%   20</text>
+
+  <!-- Node 3 -->
+  <rect class="nb" x="60" y="136" width="110" height="46" rx="2"/>
+  <rect class="nh" x="60" y="136" width="110" height="12" rx="1"/>
+  <text class="ht" x="115" y="145">Node 3</text>
+  <text class="bt" x="65" y="158">0 (Paid):    70.0%   14</text>
+  <text class="bt" x="65" y="168">1 (Def):     30.0%    6</text>
+  <text class="bb" x="65" y="178">Total:       40.0%   20</text>
+
+  <!-- Node 4 (LEAF) -->
+  <rect class="lf" x="230" y="136" width="110" height="46" rx="2"/>
+  <rect class="lh" x="230" y="136" width="110" height="12" rx="1"/>
+  <text class="ht" x="285" y="145">Node 4 (Leaf)</text>
+  <text class="bt" x="235" y="158">0 (Paid):    40.0%    4</text>
+  <text class="bt" x="235" y="168">1 (Def):     60.0%    6</text>
+  <text class="bb" x="235" y="178">Total:       20.0%   10</text>
+
+  <!-- Node 5 -->
+  <rect class="nb" x="415" y="136" width="110" height="46" rx="2"/>
+  <rect class="nh" x="415" y="136" width="110" height="12" rx="1"/>
+  <text class="ht" x="470" y="145">Node 5</text>
+  <text class="bt" x="420" y="158">0 (Paid):    13.3%    2</text>
+  <text class="bt" x="420" y="168">1 (Def):     86.7%   13</text>
+  <text class="bb" x="420" y="178">Total:       30.0%   15</text>
+
+  <!-- Node 6 (LEAF) -->
+  <rect class="lf" x="595" y="136" width="110" height="46" rx="2"/>
+  <rect class="lh" x="595" y="136" width="110" height="12" rx="1"/>
+  <text class="ht" x="650" y="145">Node 6 (Leaf)</text>
+  <text class="bt" x="600" y="158">0 (Paid):   100.0%    5</text>
+  <text class="bt" x="600" y="168">1 (Def):      0.0%    0</text>
+  <text class="bb" x="600" y="178">Total:       10.0%    5</text>
+
+  <!-- Node 7 (LEAF) -->
+  <rect class="lf" x="5" y="202" width="110" height="46" rx="2"/>
+  <rect class="lh" x="5" y="202" width="110" height="12" rx="1"/>
+  <text class="ht" x="60" y="211">Node 7 (Leaf)</text>
+  <text class="bt" x="10" y="224">0 (Paid):    60.0%    9</text>
+  <text class="bt" x="10" y="234">1 (Def):     40.0%    6</text>
+  <text class="bb" x="10" y="244">Total:       30.0%   15</text>
+
+  <!-- Node 8 (LEAF) -->
+  <rect class="lf" x="125" y="202" width="110" height="46" rx="2"/>
+  <rect class="lh" x="125" y="202" width="110" height="12" rx="1"/>
+  <text class="ht" x="180" y="211">Node 8 (Leaf)</text>
+  <text class="bt" x="130" y="224">0 (Paid):   100.0%    5</text>
+  <text class="bt" x="130" y="234">1 (Def):      0.0%    0</text>
+  <text class="bb" x="130" y="244">Total:       10.0%    5</text>
+
+  <!-- Node 9 (LEAF) -->
+  <rect class="lf" x="355" y="202" width="110" height="46" rx="2"/>
+  <rect class="lh" x="355" y="202" width="110" height="12" rx="1"/>
+  <text class="ht" x="410" y="211">Node 9 (Leaf)</text>
+  <text class="bt" x="360" y="224">0 (Paid):     0.0%    0</text>
+  <text class="bt" x="360" y="234">1 (Def):    100.0%    5</text>
+  <text class="bb" x="360" y="244">Total:       10.0%    5</text>
+
+  <!-- Node 10 (LEAF) -->
+  <rect class="lf" x="480" y="202" width="110" height="46" rx="2"/>
+  <rect class="lh" x="480" y="202" width="110" height="12" rx="1"/>
+  <text class="ht" x="535" y="211">Node 10 (Leaf)</text>
+  <text class="bt" x="485" y="224">0 (Paid):    20.0%    2</text>
+  <text class="bt" x="485" y="234">1 (Def):     80.0%    8</text>
+  <text class="bb" x="485" y="244">Total:       20.0%   10</text>
+</svg>
+
+
+  <ol type="a" style="font-size:8.4pt; margin-top:4px;">
+    <li><b>(8 pts)</b> Identify all terminal (leaf) nodes, compute each leaf's posterior score <i>P</i>(Default = 1 | Leaf), sort them in proper order (merge ties!), and complete the ROC table below.</li>
+    <li><b>(5 pts)</b> Plot the ROC curve on the coordinate grid provided on the right (label the points).</li>
+    <li><b>(6 pts)</b> Compute the exact <b>AUC</b> using the trapezoidal rule. Explain in 1 sentence why trapezoids are used for a decision tree ROC curve.</li>
+    <li><b>(6 pts)</b> At threshold <b>t ≥ 0.50</b>, compute <b>Accuracy, Precision, Recall (TPR), and F<sub>1</sub></b>. If missing a default (FN) costs 10× more than rejecting a good customer (FP), should the bank lower or raise the threshold? Justify briefly.</li>
+  </ol>
+
+  <div class="flex-row" style="margin-top:4px;">
+    <div style="flex:1;">
+      <div class="ans-label">Answer 2(a) — Sorted Leaves &amp; ROC Table</div>
+      <table class="blank-tbl" style="width:100%; font-size:7.9pt;">
+        <thead>
+          <tr><th>Threshold / Leaf(s)</th><th>Score</th><th>+ / −</th><th>Cum TP</th><th>Cum FP</th><th>FPR (x)</th><th>TPR (y)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Start (&gt; 1.00)</td><td>—</td><td>0 / 0</td><td>0</td><td>0</td><td>0.00</td><td>0.00</td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="flex:0 0 202px; text-align:center;">
+      <div class="ans-label">Answer 2(b) — ROC Curve Plot</div>
+      
+<svg viewBox="0 0 220 202" width="195" height="178" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <line x1="42.0" y1="14" x2="42.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="174.0" x2="202" y2="174.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="42.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.0</text><text x="36" y="176.5" font-size="7.5" text-anchor="end" fill="#334155">0.0</text><line x1="74.0" y1="14" x2="74.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="142.0" x2="202" y2="142.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="74.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.2</text><text x="36" y="144.5" font-size="7.5" text-anchor="end" fill="#334155">0.2</text><line x1="106.0" y1="14" x2="106.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="110.0" x2="202" y2="110.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="106.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.4</text><text x="36" y="112.5" font-size="7.5" text-anchor="end" fill="#334155">0.4</text><line x1="138.0" y1="14" x2="138.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="77.99999999999999" x2="202" y2="77.99999999999999" stroke="#cbd5e1" stroke-width="0.7"/><text x="138.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.6</text><text x="36" y="80.49999999999999" font-size="7.5" text-anchor="end" fill="#334155">0.6</text><line x1="170.0" y1="14" x2="170.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="46.0" x2="202" y2="46.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="170.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">0.8</text><text x="36" y="48.5" font-size="7.5" text-anchor="end" fill="#334155">0.8</text><line x1="202.0" y1="14" x2="202.0" y2="174" stroke="#cbd5e1" stroke-width="0.7"/><line x1="42" y1="14.0" x2="202" y2="14.0" stroke="#cbd5e1" stroke-width="0.7"/><text x="202.0" y="186" font-size="7.5" text-anchor="middle" fill="#334155">1.0</text><text x="36" y="16.5" font-size="7.5" text-anchor="end" fill="#334155">1.0</text>
+  <line x1="42" y1="174" x2="202" y2="14" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="42" y="14" width="160" height="160" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+  
+  <text x="122" y="198" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f172a">FPR (False Positive Rate)</text>
+  <text x="12" y="94" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 12 94)">TPR (True Positive Rate)</text>
+</svg>
+
+    </div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 145px;">
+    <div class="ans-label">Answer 2(c) — Exact AUC Calculation (Trapezoidal Rule) &amp; Justification</div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 145px; margin-bottom:0;">
+    <div class="ans-label">Answer 2(d) — Confusion Matrix &amp; Metrics at t ≥ 0.50 + Threshold Recommendation</div>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Exam · Page 2 / 5</div>
+</div>
+
+<!-- PAGE 3: QUESTION 3 -->
+<div class="page">
+  <div class="q-title">
+    <span>Question 3 — K-Means Clustering: Raw vs [0, 1] Normalized Data (HW 3 Style)</span>
+    <span class="pts">20 Points</span>
+  </div>
+
+  <div class="flex-row">
+    <div style="flex:0 0 245px;">
+      <p style="font-size:8.5pt;">Cluster the following <b>5 cities</b> into <b>K = 2</b> clusters using <b>K-Means</b> (Euclidean distance) with initial centroids <b>M<sub>1</sub> = C1</b> and <b>M<sub>2</sub> = C5</b>:</p>
+      <table style="width:100%;">
+        <thead><tr><th>City</th><th>Avg Salary ($)</th><th>Green Space (%)</th></tr></thead>
+        <tbody>
+          <tr><td><b>C1</b></td><td>2,000</td><td>20</td></tr>
+          <tr><td><b>C2</b></td><td>4,000</td><td>80</td></tr>
+          <tr><td><b>C3</b></td><td>6,000</td><td>20</td></tr>
+          <tr><td><b>C4</b></td><td>10,000</td><td>20</td></tr>
+          <tr><td><b>C5</b></td><td>12,000</td><td>80</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="flex:1;">
+      <ol type="a" style="font-size:8.6pt;">
+        <li><b>(7 pts) Trial 1 — Raw Data:</b> Run K-Means until convergence (tip: compare squared distances <i>d</i><sup>2</sup>). Show cluster assignments, updated centroids, and final <b>SSE</b>.</li>
+        <li><b>(8 pts) Trial 2 — [0, 1] Min-Max Normalized Data:</b> Normalize both variables to [0, 1] first, then run K-Means from normalized M<sub>1</sub> = C1 and M<sub>2</sub> = C5 until convergence. Show normalized values, clusters, updated centroids, and final <b>SSE</b>.</li>
+        <li><b>(5 pts) Interpretation:</b> Which cities changed clusters between Trial 1 and Trial 2, and <b>why</b>? State one general limitation of K-Means and one fix for poor initialization.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 255px;">
+    <div class="ans-label">Answer 3(a) — Trial 1: Raw Data K-Means Iterations, Centroids &amp; Final SSE</div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 275px;">
+    <div class="ans-label">Answer 3(b) — Trial 2: [0, 1] Normalized Values, K-Means Iterations, Centroids &amp; Final SSE</div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 155px; margin-bottom:0;">
+    <div class="ans-label">Answer 3(c) — Comparison, Scale Dominance Explanation &amp; K-Means Limitations</div>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Exam · Page 3 / 5</div>
+</div>
+
+<!-- PAGE 4: QUESTION 4 -->
+<div class="page">
+  <div class="q-title">
+    <span>Question 4 — Association Rule Mining: Apriori, Candidate Pruning &amp; Lift (HW 4 Style)</span>
+    <span class="pts">20 Points</span>
+  </div>
+
+  <p style="font-size:8.6pt;">Consider the following <b>10 market-basket transactions</b> over items <b>{B, C, M, S, T}</b> (Bread, Cheese, Milk, Sugar, Tea). Use <b>minsup = 30%</b> and <b>minconf = 60%</b>.</p>
+
+  <table style="width:100%;">
+    <thead><tr><th>TID</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th></tr></thead>
+    <tbody>
+      <tr><td class="b">Items</td><td>B, M, S</td><td>B, C</td><td>C, M</td><td>B, M, S</td><td>B, T</td><td>B, C, T</td><td>B, M</td><td>C, S</td><td>B, M, S</td><td>B, C</td></tr>
+    </tbody>
+  </table>
+
+  <ol type="a" style="font-size:8.6pt;">
+    <li><b>(8 pts)</b> Run the <b>Apriori algorithm</b> step by step to find all frequent itemsets (F<sub>1</sub>, F<sub>2</sub>, C<sub>3</sub>, F<sub>3</sub>). Explicitly state <b>which 3-itemset candidates are pruned before scanning the database</b> and why.</li>
+    <li><b>(6 pts)</b> From F<sub>2</sub>, generate all strong rules meeting <span class="mono">minconf ≥ 60%</span>. Report <b>Support, Confidence, and Lift</b> for each strong rule.</li>
+    <li><b>(3 pts)</b> Among the strong rules in (b), identify which are <b>misleading (negative)</b>, which is <b>independent</b>, and which show a <b>true positive association</b>. Explain briefly.</li>
+    <li><b>(3 pts)</b> From F<sub>3</sub>, list all strong rules meeting <span class="mono">minconf ≥ 60%</span>.</li>
+  </ol>
+
+  <div class="ans-box ruled" style="height: 245px;">
+    <div class="ans-label">Answer 4(a) — Step-by-Step Apriori (F₁, C₂, F₂, C₃ Generation &amp; Pruning, F₃)</div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 195px;">
+    <div class="ans-label">Answer 4(b) — Strong 2-Itemset Rules (Support, Confidence &amp; Lift)</div>
+  </div>
+
+  <div class="flex-row">
+    <div class="ans-box ruled" style="flex:1; height: 180px; margin-bottom:0;">
+      <div class="ans-label">Answer 4(c) — Lift Interpretation</div>
+    </div>
+    <div class="ans-box ruled" style="flex:1; height: 180px; margin-bottom:0;">
+      <div class="ans-label">Answer 4(d) — Strong Rules from F₃</div>
+    </div>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Exam · Page 4 / 5</div>
+</div>
+
+<!-- PAGE 5: QUESTION 5 -->
+<div class="page">
+  <div class="q-title">
+    <span>Question 5 — Data Attributes, Proximity Measures &amp; Hierarchical Clustering</span>
+    <span class="pts">10 Points</span>
+  </div>
+
+  <ol type="a" style="font-size:8.7pt;">
+    <li><b>(4 pts)</b> Classify each attribute as <b>Nominal, Ordinal, Interval, or Ratio</b> AND as <b>Discrete or Continuous</b> (give a 1-phrase reason for each):
+      <ul style="margin-top:3px;">
+        <li>(i) Temperature in Celsius (°C) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (ii) Movie rating (1 to 5 stars)</li>
+        <li>(iii) Number of items purchased &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (iv) Postal / ZIP code</li>
+      </ul>
+    </li>
+    <li><b>(3 pts)</b> Given two binary customer purchase vectors:
+      <div class="mono" style="margin:3px 0 3px 15px;">x = (1, 0, 0, 1, 0, 0, 0, 0, 0, 0) &nbsp;&nbsp;&nbsp;&nbsp; y = (0, 0, 0, 1, 0, 0, 1, 0, 0, 0)</div>
+      Compute both <b>Simple Matching Coefficient (SMC)</b> and <b>Jaccard Coefficient (J)</b>. Which measure is appropriate for market basket data, and why?
+    </li>
+    <li><b>(3 pts)</b> Compare <b>Single-Link (MIN)</b> and <b>Complete-Link (MAX)</b> hierarchical clustering: state <b>one strength</b> and <b>one weakness</b> of each.</li>
+  </ol>
+
+  <div class="ans-box ruled" style="height: 205px;">
+    <div class="ans-label">Answer 5(a) — Attribute Scale &amp; Discrete/Continuous Classification</div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 215px;">
+    <div class="ans-label">Answer 5(b) — SMC vs Jaccard Calculation &amp; Choice</div>
+  </div>
+
+  <div class="ans-box ruled" style="height: 205px; margin-bottom:0;">
+    <div class="ans-label">Answer 5(c) — Single-Link (MIN) vs Complete-Link (MAX) Comparison</div>
+  </div>
+  <div class="pg-num">DS 581 Mock Midterm Exam · Page 5 / 5</div>
+</div>
+
+</body>
+</html>

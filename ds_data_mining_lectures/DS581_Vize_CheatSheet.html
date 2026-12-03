@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>DS 581 Data Mining — Vize Cheat Sheet (2 Sayfa A4)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 7mm 7mm 7mm 7mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 7.4pt;
+    line-height: 1.24;
+    color: #111827;
+    background: #e5e7eb;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    max-height: 297mm;
+    padding: 6.5mm 7mm;
+    margin: 6mm auto;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+  @media print {
+    body { background: #fff; }
+    .page {
+      width: auto;
+      min-height: 0;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  .header h1 { font-size: 10pt; font-weight: 700; letter-spacing: 0.2px; }
+  .header .meta { font-size: 7pt; color: #cbd5e1; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .grid-55-45 {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 5px;
+  }
+  .box {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 6px;
+    background: #fff;
+  }
+  .box h2 {
+    font-size: 8.1pt;
+    font-weight: 700;
+    color: #fff;
+    padding: 2px 5px;
+    margin: -4px -6px 4px -6px;
+    border-radius: 3px 3px 0 0;
+  }
+  .c-blue h2 { background: #1d4ed8; }
+  .c-teal h2 { background: #0f766e; }
+  .c-amber h2 { background: #b45309; }
+  .c-purple h2 { background: #6d28d9; }
+  .c-slate h2 { background: #334155; }
+  .c-rose h2 { background: #be123c; }
+
+  .formula {
+    background: #f1f5f9;
+    border-left: 2.5px solid #1d4ed8;
+    padding: 2.5px 5px;
+    margin: 2.5px 0;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 6.9pt;
+    line-height: 1.28;
+  }
+  .warn {
+    background: #fef3c7;
+    border-left: 2.5px solid #d97706;
+    padding: 2.5px 5px;
+    margin: 2.5px 0;
+    font-size: 7.0pt;
+  }
+  .tip {
+    background: #ecfdf5;
+    border-left: 2.5px solid #059669;
+    padding: 2.5px 5px;
+    margin: 2.5px 0;
+    font-size: 7.0pt;
+  }
+  ul, ol { padding-left: 13px; margin: 2px 0; }
+  li { margin-bottom: 1.5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2.5px 0;
+    font-size: 6.7pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 1.5px 3px;
+    text-align: left;
+  }
+  th { background: #e2e8f0; font-weight: 700; }
+  .tiny-tbl { font-size: 6.45pt; }
+  .tiny-tbl th, .tiny-tbl td { padding: 1px 2.5px; text-align: center; }
+  .tiny-tbl td.b { font-weight: 700; background: #f8fafc; }
+  .b { font-weight: 700; }
+  .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 6.8pt; }
+  .sub { font-weight: 700; color: #0f172a; margin-top: 3px; font-size: 7.3pt; }
+  .badge {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #0f172a;
+    border-radius: 2px;
+    padding: 0 3px;
+    font-weight: 700;
+    font-size: 6.5pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="page">
+  <div class="header">
+    <h1>DS 581 DATA MINING — VİZE CHEAT SHEET (ÖN YÜZ: HW1 · HW2 · HAZIR TABLOLAR)</h1>
+    <div class="meta">Açık Kitap/Not · Hesap Makinesi YOK · Sayfa 1/2</div>
+  </div>
+
+  <div class="grid-55-45">
+    <!-- HW1 -->
+    <div class="box c-blue">
+      <h2>HW 1 — KARAR AĞAÇLARI (ID3 · C4.5/C5.0 · CART/CRT)</h2>
+      <div class="formula">
+        <b>Gini(t)</b> = 1 − Σ pᵢ² &nbsp;&nbsp;|&nbsp; <b>2 sınıf kısayol:</b> Gini(a,b) = <b>2ab / n²</b> (maks 0.5)<br>
+        <b>Entropy(t)</b> = − Σ pᵢ log₂ pᵢ (maks log₂ c; 2 sınıf: 1.0)<br>
+        <b>Error(t)</b> = 1 − max pᵢ (ağaç büyütmede duyarsızdır!)<br>
+        <b>Ağırlıklı Safsızlık:</b> M = Σ (nⱼ/n)·Imp(j) &nbsp;|&nbsp; <b>Kazanç:</b> Gain = P − M<br>
+        <b>SplitInfo(A)</b> = − Σ (nⱼ/n)·log₂(nⱼ/n) &nbsp;|&nbsp; <b>GainRatio</b> = IG / SplitInfo
+      </div>
+      <table>
+        <thead><tr><th>Algoritma</th><th>Ölçü</th><th>Bölme</th><th>Kritik Özellik</th></tr></thead>
+        <tbody>
+          <tr><td class="b">ID3</td><td>Info Gain (Ent)</td><td>Çok yollu</td><td>Sadece kategorik; çok değerliyi (ID) kayırır</td></tr>
+          <tr><td class="b">C4.5 / C5.0</td><td>Gain Ratio</td><td>Çok yollu</td><td>SplitInfo cezası, sürekli/eksik değer, budama</td></tr>
+          <tr><td class="b">CART / CRT</td><td>Gini Index</td><td><b>Hep İkili</b></td><td>k nominal → <b>2^(k−1)−1</b> bölme; ordinal sırayı korur</td></tr>
+        </tbody>
+      </table>
+      <div class="warn">
+        <b>ID TUZAĞI (HW1):</b> ID 14 saf yaprak yapar (Ent=0, IG=0.940, Gini=0) ama yeni veride genellenemez (<b>overfitting</b>). GainRatio SplitInfo=log₂14=3.807 ile cezalandırır (GR=0.247), yine de ID baştan çıkarılmalıdır!
+      </div>
+      <div class="sub">HW1 Weather (14 kayıt: 9Y/5N → Ent=0.940, Gini=0.459):</div>
+      <ul>
+        <li><b>ID3 &amp; C5.0:</b> Kök = <b>Outlook</b> (IG=0.247, GR=0.156 &gt; Humidity GR=0.152). <span class="mono">overcast→Yes(4/4)</span>; <span class="mono">sunny→Humidity</span> (high:No, normal:Yes); <span class="mono">rain→Windy</span> (false:Yes, true:No).</li>
+        <li><b>CART (İkili Gini):</b> Kök = <b>Outlook ∈ {overcast} vs {sunny,rain}</b> (M=5/14=0.357 &lt; Humidity 0.367). Sonra {sunny,rain} → <b>Humidity</b> (0.320) → alt dallarda Outlook tekrar bölünebilir!</li>
+      </ul>
+      <div class="sub">Overfitting &amp; Kötümser Hata ile Budama (Post-Pruning):</div>
+      <div class="formula">
+        <b>e_gen(T) = (Σ hata + Ω·k) / N</b> &nbsp; (k: yaprak sayısı, Ω: yaprak cezası genelde 0.5 veya 1)<br>
+        <b>Karar:</b> e_gen(alt ağaç) ≥ e_gen(tek yaprak) ise <b>BUDA!</b> (Eşitlikte Occam → basit/buda)
+      </div>
+      <ul>
+        <li><b>Overfitting nedenleri:</b> Yetersiz eğitim verisi, aşırı karmaşık ağaç, <b>çoklu karşılaştırma</b> (çok sayıda gürültü niteliği arasından şans eseri iyi görüneni seçme).</li>
+        <li><b>Sürekli nitelik:</b> Değerleri sırala → komşu orta noktaları aday v → doğrusal tarama ile en düşük Gini'li v'yi seç.</li>
+      </ul>
+    </div>
+
+    <!-- HW2 -->
+    <div class="box c-teal">
+      <h2>HW 2 — ROC EĞRİSİ, AUC &amp; KARIŞIKLIK MATRİSİ</h2>
+      <table>
+        <thead><tr><th>Gerçek \ Tahmin</th><th>Pozitif (+)</th><th>Negatif (−)</th></tr></thead>
+        <tbody>
+          <tr><td class="b">Pozitif (P)</td><td><b>TP</b></td><td><b>FN</b> (Tip II hata, β)</td></tr>
+          <tr><td class="b">Negatif (N)</td><td><b>FP</b> (Tip I hata, α)</td><td><b>TN</b></td></tr>
+        </tbody>
+      </table>
+      <div class="formula">
+        Acc = (TP+TN)/Tot &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp; Prec = TP/(TP+FP)<br>
+        <b>TPR = Recall = TP/P</b> &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp; <b>FPR = FP/N</b> = 1−TNR<br>
+        F1 = 2·Prec·Rec/(Prec+Rec) = <b>2TP / (2TP+FP+FN)</b>
+      </div>
+      <div class="sub">Karar Ağacından ROC &amp; AUC Çıkarma (5 Adım):</div>
+      <ol>
+        <li>Tüm <b>yaprakları</b> listele; kontrol et: Σpᵢ = P, Σnᵢ = N.</li>
+        <li>Her yaprağın pozitif skoru: <b>sᵢ = pᵢ / (pᵢ + nᵢ)</b>.</li>
+        <li>Yaprakları sᵢ'ye göre <b>AZALAN</b> sırala. <b>Eşit skorlu yaprakları tek adımda birleştir!</b></li>
+        <li><b>(0,0)</b>'dan başla; her yaprağı ekleyip <b>FPR = kümFP/N</b> (x), <b>TPR = kümTP/P</b> (y) yaz; <b>(1,1)</b>'de bitir.</li>
+        <li><b>AUC (Yamuk Kuralı — Tied Scores!):</b> Aynı yapraktaki + ve − kayıtlar aynı skora sahip olduğundan eğri <b>eğik doğru</b> çizer →</li>
+      </ol>
+      <div class="formula">
+        <b>AUC = Σ (FPRᵢ − FPRᵢ₋₁) · (TPRᵢ₋₁ + TPRᵢ) / 2</b> &nbsp; (Kontrol: Σ ΔFPR = 1)
+      </div>
+      <div class="sub">HW2 "Is Fake" Özeti (P=346, N=645, Tot=991):</div>
+      <table class="tiny-tbl">
+        <thead><tr><th>Yaprak (Skor)</th><th>+ / −</th><th>Küm TP/FP</th><th>FPR (x)</th><th>TPR (y)</th></tr></thead>
+        <tbody>
+          <tr><td>Başlangıç (&gt;1)</td><td>0 / 0</td><td>0 / 0</td><td>0.000</td><td>0.000</td></tr>
+          <tr><td>N8 (1.000)</td><td>17 / 0</td><td>17 / 0</td><td>0.000</td><td>0.049</td></tr>
+          <tr><td>N9 (0.872)</td><td>123 / 18</td><td>140 / 18</td><td>0.028</td><td>0.405</td></tr>
+          <tr><td><b>N13 (0.687)*</b></td><td>101 / 46</td><td>241 / 64</td><td>0.099</td><td>0.697</td></tr>
+          <tr><td>N7 (0.208)</td><td>55 / 210</td><td>296 / 274</td><td>0.425</td><td>0.855</td></tr>
+          <tr><td>N5 (0.152)</td><td>50 / 279</td><td>346 / 553</td><td>0.857</td><td>1.000</td></tr>
+          <tr><td>N10+N14 (0.0)</td><td>0 / 92</td><td>346 / 645</td><td>1.000</td><td>1.000</td></tr>
+        </tbody>
+      </table>
+      <div class="tip">
+        *<b>t=0.50:</b> Acc=%82.95, Prec=%79.02, Rec=%69.65, F1=0.740, <b>AUC = 0.842</b>.<br>
+        <b>ROC Kuralı:</b> (0,1) ideal · köşegen rastgele (0.5) · köşegen altı → tahmini ters çevir! <b>TPR &amp; FPR sınıf dengesizliğinden (skew) BAĞIMSIZDIR</b>; Precision &amp; F1 skew arttıkça düşer!
+      </div>
+    </div>
+  </div>
+
+  <!-- LOOKUP TABLES -->
+  <div class="box c-slate">
+    <h2>HESAP MAKİNESİZ ALTIN TABLO 1 — 2 SINIFLI DÜĞÜMLERDE HAZIR GİNİ &amp; ENTROPİ: (a, b) = (C1, C2)</h2>
+    <table class="tiny-tbl"><thead><tr><th>(a,b)</th><th>n</th><th>Gini</th><th>Ent</th><th>(a,b)</th><th>n</th><th>Gini</th><th>Ent</th><th>(a,b)</th><th>n</th><th>Gini</th><th>Ent</th></tr></thead><tbody><tr><td class="b">(1,1)</td><td>2</td><td>0.500</td><td>1.000</td><td class="b">(1,7)</td><td>8</td><td>0.219</td><td>0.544</td><td class="b">(4,6)</td><td>10</td><td>0.480</td><td>0.971</td></tr><tr><td class="b">(1,2)</td><td>3</td><td>0.444</td><td>0.918</td><td class="b">(2,6)</td><td>8</td><td>0.375</td><td>0.811</td><td class="b">(2,10)</td><td>12</td><td>0.278</td><td>0.650</td></tr><tr><td class="b">(1,3)</td><td>4</td><td>0.375</td><td>0.811</td><td class="b">(3,5)</td><td>8</td><td>0.469</td><td>0.954</td><td class="b">(3,9)</td><td>12</td><td>0.375</td><td>0.811</td></tr><tr><td class="b">(1,4)</td><td>5</td><td>0.320</td><td>0.722</td><td class="b">(1,8)</td><td>9</td><td>0.198</td><td>0.503</td><td class="b">(4,8)</td><td>12</td><td>0.444</td><td>0.918</td></tr><tr><td class="b">(2,3)</td><td>5</td><td>0.480</td><td>0.971</td><td class="b">(2,7)</td><td>9</td><td>0.346</td><td>0.764</td><td class="b">(5,7)</td><td>12</td><td>0.486</td><td>0.980</td></tr><tr><td class="b">(1,5)</td><td>6</td><td>0.278</td><td>0.650</td><td class="b">(3,6)</td><td>9</td><td>0.444</td><td>0.918</td><td class="b">(5,9)</td><td>14</td><td>0.459</td><td>0.940</td></tr><tr><td class="b">(2,4)</td><td>6</td><td>0.444</td><td>0.918</td><td class="b">(4,5)</td><td>9</td><td>0.494</td><td>0.991</td><td class="b">(4,10)</td><td>14</td><td>0.408</td><td>0.863</td></tr><tr><td class="b">(1,6)</td><td>7</td><td>0.245</td><td>0.592</td><td class="b">(1,9)</td><td>10</td><td>0.180</td><td>0.469</td><td class="b">(3,11)</td><td>14</td><td>0.337</td><td>0.750</td></tr><tr><td class="b">(2,5)</td><td>7</td><td>0.408</td><td>0.863</td><td class="b">(2,8)</td><td>10</td><td>0.320</td><td>0.722</td><td class="b">(2,12)</td><td>14</td><td>0.245</td><td>0.592</td></tr><tr><td class="b">(3,4)</td><td>7</td><td>0.490</td><td>0.985</td><td class="b">(3,7)</td><td>10</td><td>0.420</td><td>0.881</td><td class="b">(1,13)</td><td>14</td><td>0.133</td><td>0.371</td></tr></tbody></table>
+    <div style="font-size:6.5pt; margin-top:2px; color:#334155;">
+      <b>Not:</b> Simetriktir → (a,b) ile (b,a) aynıdır! Ayrıca (2,2) = (1,1) = Gini 0.500 / Ent 1.000; (2,4) = (1,2); (2,6) = (1,3); (4,6) = (2,3). Saf düğüm (0,n): Gini = 0, Ent = 0.
+    </div>
+  </div>
+
+  <div class="box c-slate">
+    <h2>HESAP MAKİNESİZ ALTIN TABLO 2 — log₂(p) VE −p·log₂(p) (ENTROPİ &amp; SPLITINFO İÇİN)</h2>
+    <table class="tiny-tbl"><thead><tr><th>p</th><th>log₂p</th><th>−p·log₂p</th><th>p</th><th>log₂p</th><th>−p·log₂p</th><th>p</th><th>log₂p</th><th>−p·log₂p</th></tr></thead><tbody><tr><td class="b">1/2</td><td>-1.000</td><td>0.500</td><td class="b">5/6</td><td>-0.263</td><td>0.219</td><td class="b">7/8</td><td>-0.193</td><td>0.169</td></tr><tr><td class="b">1/3</td><td>-1.585</td><td>0.528</td><td class="b">1/7</td><td>-2.807</td><td>0.401</td><td class="b">1/9</td><td>-3.170</td><td>0.352</td></tr><tr><td class="b">2/3</td><td>-0.585</td><td>0.390</td><td class="b">2/7</td><td>-1.807</td><td>0.516</td><td class="b">2/9</td><td>-2.170</td><td>0.482</td></tr><tr><td class="b">1/4</td><td>-2.000</td><td>0.500</td><td class="b">3/7</td><td>-1.222</td><td>0.524</td><td class="b">4/9</td><td>-1.170</td><td>0.520</td></tr><tr><td class="b">3/4</td><td>-0.415</td><td>0.311</td><td class="b">4/7</td><td>-0.807</td><td>0.461</td><td class="b">5/9</td><td>-0.848</td><td>0.471</td></tr><tr><td class="b">1/5</td><td>-2.322</td><td>0.464</td><td class="b">5/7</td><td>-0.485</td><td>0.347</td><td class="b">1/10</td><td>-3.322</td><td>0.332</td></tr><tr><td class="b">2/5</td><td>-1.322</td><td>0.529</td><td class="b">6/7</td><td>-0.222</td><td>0.191</td><td class="b">3/10</td><td>-1.737</td><td>0.521</td></tr><tr><td class="b">3/5</td><td>-0.737</td><td>0.442</td><td class="b">1/8</td><td>-3.000</td><td>0.375</td><td class="b">7/10</td><td>-0.515</td><td>0.360</td></tr><tr><td class="b">4/5</td><td>-0.322</td><td>0.258</td><td class="b">3/8</td><td>-1.415</td><td>0.531</td><td class="b">9/10</td><td>-0.152</td><td>0.137</td></tr><tr><td class="b">1/6</td><td>-2.585</td><td>0.431</td><td class="b">5/8</td><td>-0.678</td><td>0.424</td><td class="b">1/14</td><td>-3.807</td><td>0.272</td></tr></tbody></table>
+    <div style="font-size:6.5pt; margin-top:2px; color:#334155;">
+      <b>Sık SplitInfo değerleri (eşit bölünmüş k dal = log₂ k):</b> k=2 → <b>1.000</b> · k=3 → <b>1.585</b> · k=4 → <b>2.000</b> · k=5 → <b>2.322</b> · k=6 → <b>2.585</b> · k=8 → <b>3.000</b> · k=10 → <b>3.322</b> · k=12 → <b>3.585</b> · k=14 → <b>3.807</b>.
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="page">
+  <div class="header">
+    <h1>DS 581 DATA MINING — VİZE CHEAT SHEET (ARKA YÜZ: HW3 · HW4 · VERİ/BENZERLİK · YORUMLAR)</h1>
+    <div class="meta">Açık Kitap/Not · Hesap Makinesi YOK · Sayfa 2/2</div>
+  </div>
+
+  <div class="grid-2">
+    <!-- HW3 -->
+    <div class="box c-amber">
+      <h2>HW 3 — K-MEANS, HİYERARŞİK KÜMELEME &amp; GEÇERLİLİK</h2>
+      <div class="formula">
+        <b>Min-Max [0,1]:</b> x' = (x − x_min) / (x_max − x_min) &nbsp;|&nbsp; <b>Z-score:</b> (x − x̄)/s<br>
+        <b>Öklid:</b> d(x,m) = √[Σ(xₖ−mₖ)²] &nbsp;|&nbsp; <b>SSE</b> = Σᵢ Σ_{x∈Cᵢ} ‖x − mᵢ‖²<br>
+        <b>SSB</b> = Σᵢ |Cᵢ|·‖m − mᵢ‖² &nbsp;|&nbsp; <b>SSE + SSB = TSS (sabit)</b><br>
+        <b>Silüet (i):</b> s = (b − a) / max(a, b) ∈ [−1, 1] &nbsp; (a: kendi küme ort., b: en yakın diğer küme ort.)
+      </div>
+      <div class="tip">
+        <b>HESAP MAKİNESİZ KISAYOL:</b> Noktayı en yakın merkeze atarken <b>KAREKÖK ALMA!</b> Kareli uzaklık <b>d² = Σ(xₖ−mₖ)²</b> karşılaştır; hem en yakın merkezi verir hem min d² toplamı direkt <b>SSE</b>'yi verir!
+      </div>
+      <div class="sub">K-Means Adımları &amp; Özellikleri:</div>
+      <ul>
+        <li>1) K başlangıç merkezi seç → 2) Her noktayı en yakın merkeze ata → 3) Her kümenin <b>ortalamasını</b> yeni merkez yap → atamalar değişmeyene kadar tekrarla. Karmaşıklık: <b>O(n·K·I·d)</b>.</li>
+        <li><b>HW3 Dersi (Ham vs Normalize):</b> Ham veride <i>Per capita income</i> (~42K aralık) karesi alınınca 10⁸ olur, diğer 3 değişkeni (~10³) ezer! Normalizasyonla tüm değişkenler eşit ağırlık kazanır → <b>China, Namibia, Georgia</b> (düşük gelir ama yüksek okuryazarlık/yaşam süresi) Küme 3'ten Küme 1'e geçer. Gelişmiş 7 ülke (Küme 2) değişmez.</li>
+        <li><b>Sınırlılıklar:</b> Başlangıca duyarlı (yerel min → çözüm: <b>K-means++</b>, <b>Bisecting K-means</b>, çoklu deneme); farklı boyut, farklı yoğunluk, küresel olmayan şekiller ve <b>aykırı değerlerde</b> başarısız! Boş küme: en yüksek SSE katkılı noktayı merkez yap.</li>
+      </ul>
+      <div class="sub">Hiyerarşik Kümeleme — Alan O(N²), Zaman O(N³):</div>
+      <table>
+        <thead><tr><th>Bağlantı</th><th>Küme Uzaklığı</th><th>Güçlü / Zayıf</th></tr></thead>
+        <tbody>
+          <tr><td class="b">MIN (Single)</td><td>En yakın çift</td><td>Küresel olmayanı yakalar / gürültü, <b>zincirleme</b></td></tr>
+          <tr><td class="b">MAX (Complete)</td><td>En uzak çift</td><td>Gürültüye dayanıklı / büyük kümeyi böler, küresel eğilim</td></tr>
+          <tr><td class="b">Group Avg</td><td>Tüm çift ort.</td><td>MIN-MAX uzlaşısı / küresel eğilim</td></tr>
+          <tr><td class="b">Ward</td><td>SSE artışı</td><td>K-means'in hiyerarşik karşılığı / küresel eğilim</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:6.8pt;"><b>Dış geçerlilik:</b> Saflık Purityⱼ = maxᵢ pᵢⱼ · Entropiⱼ = −Σ pᵢⱼ log₂ pᵢⱼ (boyutla ağırlıklı ort.). <b>Doğru K:</b> SSE grafiğinde dirsek (elbow).</div>
+    </div>
+
+    <!-- HW4 -->
+    <div class="box c-purple">
+      <h2>HW 4 — BİRLİKTELİK ANALİZİ (APRIORI &amp; LIFT)</h2>
+      <div class="formula">
+        <b>Destek sayısı:</b> σ(X) &nbsp;|&nbsp; <b>Destek:</b> s(X) = σ(X)/N &nbsp;|&nbsp; <b>s(X→Y)</b> = σ(X∪Y)/N<br>
+        <b>Güven:</b> c(X→Y) = σ(X∪Y)/σ(X) = P(Y|X)<br>
+        <b>Lift(X→Y)</b> = c(X→Y)/s(Y) = s(X∪Y) / [s(X)·s(Y)] &nbsp; (Interest ile aynı)<br>
+        <b>Sayılar:</b> d öğe → 2^d küme, <b>3^d − 2^(d+1) + 1</b> kural; k-kümeden <b>2^k − 2</b> kural
+      </div>
+      <div class="sub">Apriori İlkesi &amp; Adım Adım Algoritma:</div>
+      <ul>
+        <li><b>Apriori İlkesi (Anti-monoton):</b> Bir öğe kümesi sıksa tüm alt kümeleri sıktır; <b>seyrekse tüm üst kümeleri de seyrektir (budanır)</b>. ∀X⊆Y ⇒ s(Y) ≤ s(X).</li>
+        <li><b>F_{k−1} × F_{k−1}:</b> Öğeleri <b>alfabetik</b> yaz → ilk <b>k−2</b> öğesi aynı çiftleri birleştir → <b>BUDAMA:</b> aday kümenin herhangi bir (k−1)-alt kümesi F_{k−1}'de yoksa <b>veritabanını taramadan AT!</b> → kalanları say → ≥ minsup olanlar Fₖ.</li>
+        <li><b>Kural Budama (aynı kümeden):</b> Sağ taraf büyüdükçe güven azalır (anti-monoton): <span class="mono">c(ABC→D) ≥ c(AB→CD) ≥ c(A→BCD)</span>. Düşük güvenli kuralın RHS üst kümeleri budanır!</li>
+      </ul>
+      <div class="sub">HW4 Çözüm Özeti (N=10, minsup=%30 → σ≥3, minconf=%50):</div>
+      <ul>
+        <li><b>F₁:</b> A:6, B:3, C:4, D:5, E:5, F:3 (hepsi sık). <b>C₂:</b> 15 aday → <b>F₂ = { {A,C}:3, {A,E}:3 }</b>.</li>
+        <li><b>C₃:</b> {A,C} + {A,E} → <b>{A,C,E}</b>; ama alt kümesi <b>{C,E} ∉ F₂</b> (sayım 2) → <b>BUDANIR!</b> Dur.</li>
+        <li><b>Kurallar:</b> A→C (c=%50, <b>Lift=1.25</b> ✓), C→A (c=%75, <b>Lift=1.25</b> ✓), A→E (c=%50, <b>Lift=1.00</b>), E→A (c=%60, <b>Lift=1.00</b>).</li>
+      </ul>
+      <div class="warn">
+        <b>GÜVENİN ZAAFI &amp; LIFT:</b> <b>Lift = 1</b> bağımsız, <b>&gt;1</b> pozitif, <b>&lt;1</b> negatif ilişki! HW4'te <b>E→A</b> (%60 güven) ama P(A)=%60 olduğundan <b>Lift=1.00 (bağımsız!)</b>. Slayt klasiği: Çay→Kahve (c=0.75 ama P(Kahve)=0.80 → Lift=0.9375 &lt; 1, yanıltıcı!). <i>Lift'in zaafı:</i> Çok nadir öğelerde (küçük f₁₁) yapay yüksek çıkabilir.
+      </div>
+      <div class="formula">
+        <b>Çapraz Destek:</b> r(X) = min s(xᵢ)/max s(xᵢ) &nbsp;|&nbsp; <b>h-conf(X)</b> = s(X)/max s(xᵢ) ≤ r(X)<br>
+        h-conf <b>anti-monotondur</b>! hconf ≥ hc → <b>hyperclique</b> (çapraz destekli gürültüyü eler).
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA & PROXIMITY -->
+  <div class="box c-slate">
+    <h2>BÖLÜM 1 &amp; 2 HIZLI REFERANS — NİTELİK TİPLERİ, BENZERLİK / UZAKLIK &amp; VERİ ÖN İŞLEME</h2>
+    <div class="grid-2">
+      <div>
+        <table>
+          <thead><tr><th>Nitelik Tipi</th><th>İşlem</th><th>Örnek</th><th>İstatistik</th></tr></thead>
+          <tbody>
+            <tr><td class="b">Nominal</td><td>=, ≠</td><td>ID, kan grubu, posta kodu</td><td>Mod, entropi, χ²</td></tr>
+            <tr><td class="b">Ordinal</td><td>&lt;, &gt;</td><td>Not (A-F), 1-5 puan, madalya</td><td>Medyan, sıra kor.</td></tr>
+            <tr><td class="b">Aralık (Int.)</td><td>+, −</td><td>°C, °F, takvim yılı (sıfır keyfi)</td><td>Ort., std, Pearson</td></tr>
+            <tr><td class="b">Oran (Ratio)</td><td>×, ÷</td><td>Kelvin, boy, gelir, sayım (gerçek 0)</td><td>Geo. ort., % oran</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:6.8pt; margin-top:2px;">
+          <b>DM mi?</b> Sorgu/arama/zar olasılığı = <b>HAYIR</b>. Sınıflandırma/Regresyon (gözetimli), Kümeleme/Birliktelik/Anomali (gözetimsiz) = <b>EVET</b>.<br>
+          <b>Boyut Laneti:</b> Boyut arttıkça veri seyrekleşir, (max−min)/min uzaklık farkı sıfıra yaklaşır → kümeleme ve anomali tespiti bozulur (çözüm: PCA/SVD, özellik seçimi).
+        </div>
+      </div>
+      <div>
+        <div class="formula" style="margin-top:0;">
+          <b>Minkowski:</b> (Σ|xₖ−yₖ|^r)^(1/r) → r=1 Manhattan(L1), r=2 Öklid(L2), r=∞ Max(L∞)<br>
+          <b>SMC</b> = (f11+f00)/(f11+f10+f01+f00) &nbsp;|&nbsp; <b>Jaccard</b> = f11/(f11+f10+f01)<br>
+          <b>Kosinüs:</b> (x·y)/(‖x‖·‖y‖) &nbsp;|&nbsp; <b>Korelasyon:</b> cov(x,y)/(sₓ·s_y) ∈ [−1,1]
+        </div>
+        <table>
+          <thead><tr><th>Ölçü</th><th>Ölçek (×)</th><th>Öteleme (+)</th><th>Ne Zaman Kullanılır?</th></tr></thead>
+          <tbody>
+            <tr><td class="b">Jaccard</td><td>—</td><td>—</td><td>Asimetrik ikili (market sepeti; 0-0 önemsiz!)</td></tr>
+            <tr><td class="b">Kosinüs</td><td>Değişmez</td><td>Değişir</td><td>Doküman kelime frekansı (seyrek, uzunluk bağımsız)</td></tr>
+            <tr><td class="b">Korelasyon</td><td>Değişmez</td><td>Değişmez</td><td>Zaman serisi şekli (ama doğrusal olmayan y=x²'de 0!)</td></tr>
+            <tr><td class="b">Öklid</td><td>Değişir</td><td>Değişir</td><td>Büyüklük önemliyse (farklı ölçekte <b>önce normalize et</b>!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENGLISH EXAM PHRASES -->
+  <div class="box c-rose">
+    <h2>AÇIK KİTAP SINAVINDA PUAN GETİREN HAZIR İNGİLİZCE YORUM CÜMLELERİ (WHY / INTERPRET?)</h2>
+    <div class="grid-2">
+      <ul>
+        <li><b>Why Gain Ratio (not IG)?</b> "Information gain is biased toward attributes with many distinct values (e.g., ID), which causes overfitting. Gain ratio penalizes multi-way splits by dividing by SplitInfo."</li>
+        <li><b>Why exclude ID?</b> "Unique identifiers yield zero impurity on training data but cannot generalize to unseen test records."</li>
+        <li><b>Why Gini/Entropy over Error?</b> "Classification error is insensitive to changes in node class probabilities that improve purity; Gini and entropy capture purity gains."</li>
+        <li><b>Why ROC/AUC over Accuracy?</b> "Accuracy is misleading on imbalanced data (a majority-class classifier gets high accuracy with 0 recall). ROC evaluates TPR–FPR across all thresholds and is independent of class skew."</li>
+        <li><b>Why Trapezoid for Tree ROC?</b> "All records in the same leaf share the same posterior probability score, forming a diagonal segment in ROC space; hence AUC is computed with the trapezoidal rule."</li>
+      </ul>
+      <ul>
+        <li><b>Why Normalize before K-Means?</b> "Euclidean distance squares differences; attributes with large scales (e.g., income) dominate the distance and mask smaller-scale features. Min-Max [0,1] gives every feature equal weight."</li>
+        <li><b>Does K-Means guarantee global optimum?</b> "No. SSE decreases monotonically so it always converges, but only to a local minimum that depends on initial centroids."</li>
+        <li><b>Why Apriori Pruning works?</b> "By the anti-monotone property of support, if any (k−1)-subset of a candidate is infrequent, the candidate itself cannot be frequent and is pruned before scanning the database."</li>
+        <li><b>Why Lift when Confidence is high?</b> "Confidence ignores the support of the consequent s(Y). Lift = conf(X→Y)/s(Y) checks dependence: Lift=1 means independent, &lt;1 negative (misleading rule), &gt;1 positive."</li>
+        <li><b>Why Jaccard over SMC?</b> "In asymmetric binary data (e.g., market baskets), 0–0 matches represent mutual absence and are not meaningful; Jaccard ignores f00."</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
